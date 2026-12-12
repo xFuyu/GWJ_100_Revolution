@@ -4,31 +4,43 @@
 [ext_resource type="PackedScene" uid="uid://cliwjhajrmvf6" path="res://Scenes/player.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://drswb46frcqgn" path="res://Scenes/office.tscn" id="4_jjvhh"]
 
-[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_bo1nx"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8gbba"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
-[sub_resource type="Sky" id="Sky_375tr"]
-sky_material = SubResource("PanoramaSkyMaterial_bo1nx")
+[sub_resource type="Sky" id="Sky_jjvhh"]
+sky_material = SubResource("ProceduralSkyMaterial_8gbba")
 
-[sub_resource type="Environment" id="Environment_8gbba"]
+[sub_resource type="Environment" id="Environment_kry3j"]
 background_mode = 1
-background_color = Color(0.5540973, 0.55409724, 0.55409724, 1)
-background_energy_multiplier = 0.0
-sky = SubResource("Sky_375tr")
+sky = SubResource("Sky_jjvhh")
+glow_enabled = true
+glow_strength = 0.15
+glow_bloom = 1.0
+glow_blend_mode = 2
 
 [node name="Main" type="Node3D" unique_id=437325405]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1798398610]
-transform = Transform3D(0.9541774, -0.101908304, 0.28135392, -0.14702465, 0.65925694, 0.7374035, -0.2606321, -0.74497974, 0.6140652, 0, 0, 0)
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=137597917]
-environment = SubResource("Environment_8gbba")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2039042437]
+environment = SubResource("Environment_kry3j")
 
 [node name="Player" parent="." unique_id=2045034074 instance=ExtResource("2_bo1nx")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0.3413639, 0.35000193, 0.7880745)
 
-[node name="Camera3D" parent="Player" unique_id=83361783 groups=["hideable_wall"] instance=ExtResource("1_jjgbg")]
+[node name="Camera3D" parent="Player" unique_id=83361783 instance=ExtResource("1_jjgbg")]
 transform = Transform3D(1.0000001, 0, 0, 0, 0.8660254, 0.50000006, 0, -0.5, 0.8660255, 0.31587213, 8.1399975, 13.343503)
 size = 12.0
 
-[node name="office(3)" parent="." unique_id=1510149340 instance=ExtResource("4_jjvhh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+[node name="Office" parent="." unique_id=863209215 instance=ExtResource("4_jjvhh")]
+
+[node name="DirectionalLight3D_2" type="DirectionalLight3D" parent="." unique_id=1122126807]
+transform = Transform3D(0.97689563, -0.07767845, 0.19910048, -0.085421346, 0.71203953, 0.69692385, -0.1959034, -0.69782925, 0.68895286, 0, 0, 0)
+light_energy = 2.45
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.714
+light_angular_distance = 20.28
+light_specular = 0.0
+shadow_enabled = true
+shadow_bias = 0.232
+shadow_blur = 1.421
+shadow_contact_shadows_allow = false

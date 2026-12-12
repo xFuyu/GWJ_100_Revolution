@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ceo7u8wnjdjru"
-path="res://.godot/imported/office(3).glb-cdaf561a8d36caa08280abbba174c7a4.scn"
+uid="uid://pma2vio3euct"
+path="res://.godot/imported/Office.glb-820ee7ecafd66797a39b8898cdff8afe.scn"
 
 [deps]
 
-source_file="res://Art/Models/office(3).glb"
-dest_files=["res://.godot/imported/office(3).glb-cdaf561a8d36caa08280abbba174c7a4.scn"]
+source_file="res://Art/Models/Office.glb"
+dest_files=["res://.godot/imported/Office.glb-820ee7ecafd66797a39b8898cdff8afe.scn"]
 
 [params]
 
