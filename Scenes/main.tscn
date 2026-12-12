@@ -6,13 +6,16 @@
 [sub_resource type="BoxMesh" id="BoxMesh_jjgbg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_375tr"]
-albedo_color = Color(0.9307848, 0.5324463, 0.7643235, 1)
+albedo_color = Color(0.58216476, 0.7157005, 0.7100976, 1)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_bo1nx"]
 data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_bo1nx"]
 size = Vector2(20, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bo1nx"]
+albedo_color = Color(0.32289514, 0.5888781, 0.27363914, 1)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_8gbba"]
 data = PackedVector3Array(10, 0, 10, -10, 0, 10, 10, 0, -10, -10, 0, 10, -10, 0, -10, 10, 0, -10)
@@ -30,24 +33,25 @@ sky = SubResource("Sky_375tr")
 [node name="Main" type="Node3D" unique_id=437325405]
 
 [node name="Camera3D" parent="." unique_id=83361783 instance=ExtResource("1_jjgbg")]
-transform = Transform3D(0.7071068, -0.35355338, 0.61237246, 0, 0.8660254, 0.50000006, -0.7071068, -0.35355338, 0.61237246, 2, 3, 2)
+transform = Transform3D(0.7071068, -0.35355338, 0.61237246, 0, 0.8660254, 0.50000006, -0.7071068, -0.35355338, 0.61237246, 10, 8.49, 10)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=601764714]
+[node name="Test Cube" type="MeshInstance3D" parent="." unique_id=601764714]
 mesh = SubResource("BoxMesh_jjgbg")
 surface_material_override/0 = SubResource("StandardMaterial3D_375tr")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=550491239]
+[node name="StaticBody3D" type="StaticBody3D" parent="Test Cube" unique_id=550491239]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=2059604649]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Test Cube/StaticBody3D" unique_id=2059604649]
 shape = SubResource("ConcavePolygonShape3D_bo1nx")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1101945150]
+[node name="Ground Platform" type="MeshInstance3D" parent="." unique_id=1101945150]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("PlaneMesh_bo1nx")
+surface_material_override/0 = SubResource("StandardMaterial3D_bo1nx")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D2" unique_id=557148962]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground Platform" unique_id=557148962]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/StaticBody3D" unique_id=1205268788]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground Platform/StaticBody3D" unique_id=1205268788]
 shape = SubResource("ConcavePolygonShape3D_8gbba")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1798398610]
