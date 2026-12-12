@@ -14,6 +14,21 @@ func _physics_process(_delta):
 		var result = get_world_3d().direct_space_state.intersect_ray(query)
 
 		if result:
-			print(result.collider.name, " -> ", result.collider)
+			var target: Node3D = result.collider.get_parent()
+			if target is ClickableObject:
+				target.click()
+			if target.get_groups().has("hideable_wall"):
+				target.visible = !target.visible
+				
 		else:
 			print("Nichts getroffen")
+
+	var center = get_viewport().get_visible_rect().size / 2
+	var from = project_ray_origin(center)
+	var to = from + project_ray_normal(center) * RAY_LENGTH
+	var query = PhysicsRayQueryParameters3D.create(from, to)
+	var result = get_world_3d().direct_space_state.intersect_ray(query)
+	if result:
+		var target = result.collider.get_parent()
+		if target.is_in_group("hideable_wall"):
+			target.hide()
