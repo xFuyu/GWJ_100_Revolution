@@ -13,6 +13,7 @@ sky_material = SubResource("ProceduralSkyMaterial_8gbba")
 
 [sub_resource type="Environment" id="Environment_kry3j"]
 background_mode = 1
+background_color = Color(0.7174875, 0.71748745, 0.71748745, 1)
 sky = SubResource("Sky_jjvhh")
 glow_enabled = true
 glow_strength = 0.15
@@ -35,6 +36,7 @@ size = 12.0
 
 [node name="DirectionalLight3D_2" type="DirectionalLight3D" parent="." unique_id=1122126807]
 transform = Transform3D(0.97689563, -0.07767845, 0.19910048, -0.085421346, 0.71203953, 0.69692385, -0.1959034, -0.69782925, 0.68895286, 0, 0, 0)
+visible = false
 light_energy = 2.45
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.714

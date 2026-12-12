@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cdqvqevnbwsjq"]
+
+[ext_resource type="PackedScene" uid="uid://cbbcr8jfu0mgj" path="res://Art/Models/DrawerSmall.glb" id="1_wj4vv"]
+
+[node name="Node3D" type="Node3D" unique_id=78469211]
+
+[node name="DrawerSmall" parent="." unique_id=188535514 instance=ExtResource("1_wj4vv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07606697, 0, 0.3546803)

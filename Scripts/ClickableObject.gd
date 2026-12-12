@@ -1,20 +1,18 @@
-extends MeshInstance3D
+extends Node3D
 class_name ClickableObject
 
-@export var action: ClickActions.Action = ClickActions.Action.NOTHING
+@export var action: ClickActions.Action
 
 func _ready() -> void:
-	if mesh == null:
-		return
-	
-	var cs_child := CollisionShape3D.new()
-	var sb_child := StaticBody3D.new()
-	
-	cs_child.shape = BoxShape3D.new()
+	var body := StaticBody3D.new()
+	add_child(body)
 
-	sb_child.add_child(cs_child)
-	add_child(sb_child)
-
+	for child in get_children():
+		if child is MeshInstance3D and child.mesh:
+			var shape := CollisionShape3D.new()
+			shape.shape = child.mesh.create_trimesh_shape()
+			shape.transform = child.transform
+			body.add_child(shape)
 
 func click() -> void:
 	ClickActions.run(action, self)

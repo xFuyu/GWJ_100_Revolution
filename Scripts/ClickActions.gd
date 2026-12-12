@@ -1,3 +1,4 @@
+@tool
 class_name ClickActions
 
 enum Action { NOTHING, PRINT_NAME, HIDE, DELETE }
