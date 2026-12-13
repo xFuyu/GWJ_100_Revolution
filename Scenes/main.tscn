@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://b4tq6fvbx7n01"]
 
-[ext_resource type="PackedScene" uid="uid://b81wkj07r3xpa" path="res://Scenes/camera.tscn" id="1_jjgbg"]
-[ext_resource type="PackedScene" uid="uid://cliwjhajrmvf6" path="res://Scenes/player.tscn" id="2_bo1nx"]
-[ext_resource type="PackedScene" uid="uid://drswb46frcqgn" path="res://Scenes/office.tscn" id="4_jjvhh"]
+[ext_resource type="Script" uid="uid://ysf8rgcf3d6y" path="res://Scripts/GameManager.gd" id="1_jjvhh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8gbba"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -13,36 +11,22 @@ sky_material = SubResource("ProceduralSkyMaterial_8gbba")
 
 [sub_resource type="Environment" id="Environment_kry3j"]
 background_mode = 1
-background_color = Color(0.7174875, 0.71748745, 0.71748745, 1)
+background_color = Color(0.70796657, 0.7079665, 0.7079665, 1)
+background_energy_multiplier = 0.49
 sky = SubResource("Sky_jjvhh")
 glow_enabled = true
-glow_strength = 0.15
-glow_bloom = 1.0
-glow_blend_mode = 2
+glow_bloom = 0.3
 
 [node name="Main" type="Node3D" unique_id=437325405]
+script = ExtResource("1_jjvhh")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2039042437]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=740767223]
 environment = SubResource("Environment_kry3j")
 
-[node name="Player" parent="." unique_id=2045034074 instance=ExtResource("2_bo1nx")]
-transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0.3413639, 0.35000193, 0.7880745)
-
-[node name="Camera3D" parent="Player" unique_id=83361783 instance=ExtResource("1_jjgbg")]
-transform = Transform3D(1.0000001, 0, 0, 0, 0.8660254, 0.50000006, 0, -0.5, 0.8660255, 0.31587213, 8.1399975, 13.343503)
-size = 12.0
-
-[node name="Office" parent="." unique_id=863209215 instance=ExtResource("4_jjvhh")]
-
-[node name="DirectionalLight3D_2" type="DirectionalLight3D" parent="." unique_id=1122126807]
-transform = Transform3D(0.97689563, -0.07767845, 0.19910048, -0.085421346, 0.71203953, 0.69692385, -0.1959034, -0.69782925, 0.68895286, 0, 0, 0)
-visible = false
-light_energy = 2.45
-light_indirect_energy = 0.0
-light_volumetric_fog_energy = 0.714
-light_angular_distance = 20.28
-light_specular = 0.0
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=318920516]
+transform = Transform3D(0.66653246, -0.111475006, 0.7370941, 0, 0.9887563, 0.14953533, -0.745476, -0.09967015, 0.6590381, 0, 0, 0)
 shadow_enabled = true
-shadow_bias = 0.232
-shadow_blur = 1.421
-shadow_contact_shadows_allow = false
+shadow_blur = 2.447
+directional_shadow_mode = 0
+
+[node name="!!! Office Szene wird per skript geladen, Player auch -Raphi" type="Node" parent="." unique_id=588432539]

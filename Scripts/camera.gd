@@ -1,45 +1,65 @@
 extends Camera3D
 
-const RAY_LENGTH = 1000.0
+const RAY_LENGTH: float = 1000.0
 
+@export var player_target_offset: Vector3 = Vector3(0.0, 1.0, 0.0)
+@export var camera_offset: Vector3 = Vector3(12, 12, 12)
+
+var player: CharacterBody3D
 var hidden_walls: Array[Node3D] = []
+var game_manager: GameManager
 
-func _physics_process(_delta):
+func setup(gm: GameManager):
+	game_manager = gm
+	player = game_manager.player
+
+func _physics_process(_delta: float):
 	if Input.is_action_just_pressed("click_left"):
-		var result = _raycast(get_viewport().get_mouse_position())
-		if result:
-			var target = result.collider.get_parent()
-			if target is ClickableObject:
-				target.click()
+		handle_click()
+	check_invisible_walls()
+	
+	position = lerp(position, (player.position + camera_offset), 0.05)
 
-	_check_invisible_walls()
+func handle_click():
+	var mouse: Vector2 = get_viewport().get_mouse_position()
+	var from: Vector3 = project_ray_origin(mouse)
+	var to: Vector3 = from + project_ray_normal(mouse) * RAY_LENGTH
+	var result: Dictionary = raycast(from, to)
+	if result:
+		var target: Node = result.collider.get_parent()
+		if target is ClickableObject:
+			target.click()
 
-func _raycast(screen_pos: Vector2) -> Dictionary:
-	var from = project_ray_origin(screen_pos)
-	var to = from + project_ray_normal(screen_pos) * RAY_LENGTH
-	var query = PhysicsRayQueryParameters3D.create(from, to)
+func raycast(from: Vector3, to: Vector3, exclude: Array[RID] = []) -> Dictionary:
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to)
 	query.collide_with_areas = true
+	query.exclude = exclude
 	return get_world_3d().direct_space_state.intersect_ray(query)
 
-func _check_invisible_walls():
-	var result = _raycast(get_viewport().get_visible_rect().size / 2)
+func check_invisible_walls():
+	for wall: Node3D in hidden_walls:
+		set_wall_transparency(wall, 0.0)
+	hidden_walls.clear()
 
-	var target: Node3D = null
-	if result:
+	if not player:
+		return
+
+	var to: Vector3 = player.global_position + player_target_offset
+	var from: Vector3 = project_ray_origin(unproject_position(to))
+	var exclude: Array[RID] = [player.get_rid()]
+	var result: Dictionary = raycast(from, to, exclude)
+
+	while result:
 		var node: Node = result.collider
 		while node and not node.is_in_group("hideable_wall"):
 			node = node.get_parent()
-		target = node as Node3D
+		if node is Node3D:
+			set_wall_transparency(node, 0.7)
+			hidden_walls.append(node)
 
-	for wall in hidden_walls:
-		if wall != target:
-			_set_wall_transparency(wall, 0.0)
-	hidden_walls.clear()
+		exclude.append(result.rid)
+		result = raycast(from, to, exclude)
 
-	if target:
-		_set_wall_transparency(target, 0.7)
-		hidden_walls.append(target)
-
-func _set_wall_transparency(wall: Node3D, value: float):
+func set_wall_transparency(wall: Node3D, value: float):
 	if wall is GeometryInstance3D:
 		wall.transparency = value
