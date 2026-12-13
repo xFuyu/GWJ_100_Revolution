@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://drswb46frcqgn"]
 
 [ext_resource type="PackedScene" uid="uid://dy2n05n83edeu" path="res://Scenes/workplace.tscn" id="1_a0wae"]
+[ext_resource type="PackedScene" uid="uid://cgs6g0vodemm8" path="res://Scenes/printer.tscn" id="2_llmbb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_23npy"]
 resource_name = "Material"
@@ -2789,3 +2790,6 @@ mesh = SubResource("ArrayMesh_6bcbf")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Schrank_005/StaticBody3D" unique_id=1681849558]
 shape = SubResource("ConcavePolygonShape3D_bekvl")
+
+[node name="Printer" parent="." unique_id=2132707628 instance=ExtResource("2_llmbb")]
+transform = Transform3D(-1.7130554, 0, 1.4976004e-07, 0, 1, 0, -1.4976006e-07, 0, -1.7130551, -5.5942364, 1.125, 3.0299034)

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cgs6g0vodemm8"]
+
+[ext_resource type="PackedScene" uid="uid://c21s2ttddwod3" path="res://Art/Models/Printer.glb" id="1_di2n8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v7fih"]
+size = Vector3(0.4385043, 0.25, 0.4)
+
+[node name="Printer" unique_id=2132707628 instance=ExtResource("1_di2n8")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube" parent_id_path=PackedInt32Array(1977321942) index="0" unique_id=943044561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06925215, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/StaticBody3D" index="0" unique_id=1533784851]
+shape = SubResource("BoxShape3D_v7fih")
