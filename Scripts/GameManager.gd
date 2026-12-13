@@ -27,5 +27,8 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if(Input.is_action_just_pressed("ui_page_up")):
-		current_time.increase_time(10)
+		current_time.increase_time(5)
+		hud.update_hud()
+	if(Input.is_action_just_pressed("ui_page_down")):
+		current_time.decrease_time(5)
 		hud.update_hud()

@@ -10,6 +10,15 @@ func increase_time(amount: int):
 		if(minute >= 60):
 			minute -= 60
 			hour += 1
+			
+func decrease_time(amount: int):
+	for i in amount:
+		minute -= 1
+		if(minute < 0):
+			minute = 59
+			hour -= 1
+
+
 
 func set_time(h: int, m: int):
 	hour = h
