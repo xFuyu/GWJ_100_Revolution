@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dy2n05n83edeu"]
+
+[ext_resource type="PackedScene" uid="uid://18oqq2vr7xju" path="res://Scenes/desk.tscn" id="1_uif3a"]
+
+[node name="Workplace" type="Node3D" unique_id=144282425]
+
+[node name="Desk" parent="." unique_id=1047444550 instance=ExtResource("1_uif3a")]
