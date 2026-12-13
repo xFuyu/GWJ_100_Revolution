@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c6kv648saxgs8"]
+
+[ext_resource type="PackedScene" uid="uid://bojjm50i5itra" path="res://Art/Models/Screen.glb" id="1_fq6pb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rxw1a"]
+size = Vector3(0.75, 0.63074505, 0.35390398)
+
+[node name="Screen" unique_id=101449731 instance=ExtResource("1_fq6pb")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Screen" parent_id_path=PackedInt32Array(1655053273) index="0" unique_id=212792963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31537253, -0.076951995)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Screen/StaticBody3D" index="0" unique_id=1448457544]
+shape = SubResource("BoxShape3D_rxw1a")

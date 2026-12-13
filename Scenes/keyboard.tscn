@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://88s3bsogckdg"]
+
+[ext_resource type="PackedScene" uid="uid://ic455hsw3yhi" path="res://Art/Models/Keyboard.glb" id="1_afman"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rgdnh"]
+size = Vector3(0.4, 0.04, 0.15)
+
+[node name="Keyboard" unique_id=921661034 instance=ExtResource("1_afman")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube" parent_id_path=PackedInt32Array(1447141050) index="0" unique_id=371958604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01999998, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/StaticBody3D" index="0" unique_id=819118221]
+shape = SubResource("BoxShape3D_rgdnh")

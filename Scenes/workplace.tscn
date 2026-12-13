@@ -1,7 +1,15 @@
 [gd_scene format=3 uid="uid://dy2n05n83edeu"]
 
 [ext_resource type="PackedScene" uid="uid://18oqq2vr7xju" path="res://Scenes/desk.tscn" id="1_uif3a"]
+[ext_resource type="PackedScene" uid="uid://c6kv648saxgs8" path="res://Scenes/screen.tscn" id="2_4256y"]
+[ext_resource type="PackedScene" uid="uid://88s3bsogckdg" path="res://Scenes/keyboard.tscn" id="3_qtbd6"]
 
 [node name="Workplace" type="Node3D" unique_id=144282425]
 
 [node name="Desk" parent="." unique_id=1047444550 instance=ExtResource("1_uif3a")]
+
+[node name="Screen" parent="." unique_id=101449731 instance=ExtResource("2_4256y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7368936, -0.17998695)
+
+[node name="Keyboard" parent="." unique_id=921661034 instance=ExtResource("3_qtbd6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.73581547, 0.23075248)

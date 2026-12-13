@@ -5,3 +5,4 @@
 # Blender stuff
 *.blend1
 *.blend.import
+*.glb.import
