@@ -15,15 +15,15 @@ var productivity: int = 50
 func _ready() -> void:
 	hud.setup(self)
 	camera.setup(self)
-	add_child(stage)
 	add_child(player)
+	add_child(stage)
 	add_child(camera)
 	camera.add_child(hud)
 	
 	current_time.set_time(7, 30)
 	hud.update_hud()
 
-	player.position.y += 1
+	player.position.y += 2
 
 func _process(_delta: float) -> void:
 	if(Input.is_action_just_pressed("ui_page_up")):

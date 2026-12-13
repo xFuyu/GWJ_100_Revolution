@@ -2,12 +2,13 @@ extends Camera3D
 
 const RAY_LENGTH: float = 1000.0
 
-@export var player_target_offset: Vector3 = Vector3(0.0, 1.0, 0.0)
+@export var player_target_offset: Vector3 = Vector3.ZERO
 @export var camera_offset: Vector3 = Vector3(12, 12, 12)
 
 var player: CharacterBody3D
 var hidden_walls: Array[Node3D] = []
 var game_manager: GameManager
+var initialized: bool = false
 
 func setup(gm: GameManager):
 	game_manager = gm
@@ -17,8 +18,14 @@ func _physics_process(_delta: float):
 	if Input.is_action_just_pressed("click_left"):
 		handle_click()
 	check_invisible_walls()
-	
-	position = lerp(position, (player.position + camera_offset), 0.05)
+
+	var target: Vector3 = player.global_position + player_target_offset
+	var desired: Vector3 = target + global_transform.basis.z * camera_offset.length()
+	if initialized:
+		global_position = global_position.lerp(desired, 0.05)
+	else:
+		global_position = desired
+		initialized = true
 
 func handle_click():
 	var mouse: Vector2 = get_viewport().get_mouse_position()
