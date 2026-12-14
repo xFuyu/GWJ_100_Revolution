@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dn5im858fcgv3"]
+
+[ext_resource type="PackedScene" uid="uid://bg41ibbelb534" path="res://Art/Models/Mug.glb" id="1_71udy"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_h3i88"]
+height = 0.15
+radius = 0.08950698
+
+[node name="Mug" unique_id=712164908 instance=ExtResource("1_71udy")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cone" parent_id_path=PackedInt32Array(2062351636) index="0" unique_id=968664764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0009833574)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cone/StaticBody3D" index="0" unique_id=1833459532]
+shape = SubResource("CylinderShape3D_h3i88")
