@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cyfh4x1ocpg2e"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xo7e"]
+albedo_color = Color(8.663535e-07, 0.5974794, 0.4936139, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cumm5"]
+material = SubResource("StandardMaterial3D_7xo7e")
+bottom_radius = 0.4
+height = 1.7
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_2jlrf"]
+height = 1.7
+radius = 0.4
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=7224530]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1403497701]
+mesh = SubResource("CylinderMesh_cumm5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=100807561]
+shape = SubResource("CylinderShape3D_2jlrf")

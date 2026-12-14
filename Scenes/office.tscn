@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://drswb46frcqgn"]
 
 [ext_resource type="PackedScene" uid="uid://dy2n05n83edeu" path="res://Scenes/workplace.tscn" id="1_a0wae"]
-[ext_resource type="PackedScene" uid="uid://c6l7en8u5h87l" path="res://Art/Models/Office.glb" id="1_vggx3"]
+[ext_resource type="PackedScene" uid="uid://cb4ghmjeavhin" path="res://Art/Models/Office.glb" id="1_vggx3"]
 [ext_resource type="PackedScene" uid="uid://cgs6g0vodemm8" path="res://Scenes/printer.tscn" id="2_llmbb"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_a0wae"]
@@ -156,298 +156,301 @@ data = PackedVector3Array(-0.5, -1.5, 3.4998999, -0.5, 1.5, -2.5, -0.5, 1.5, 3.4
 
 [node name="Office" unique_id=965309978 instance=ExtResource("1_vggx3")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_003" parent_id_path=PackedInt32Array(264801990) index="0" unique_id=1326104405]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_003" parent_id_path=PackedInt32Array(1195595219) index="0" unique_id=1326104405]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_003/StaticBody3D" index="0" unique_id=628074585]
 shape = SubResource("ConcavePolygonShape3D_a0wae")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_005" parent_id_path=PackedInt32Array(6457244) index="0" unique_id=1112498221]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_005" parent_id_path=PackedInt32Array(540400345) index="0" unique_id=1112498221]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_005/StaticBody3D" index="0" unique_id=1879083846]
 shape = SubResource("ConcavePolygonShape3D_llmbb")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_010" parent_id_path=PackedInt32Array(814848892) index="0" unique_id=153113975]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_010" parent_id_path=PackedInt32Array(821908331) index="0" unique_id=153113975]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_010/StaticBody3D" index="0" unique_id=1692711914]
 shape = SubResource("ConcavePolygonShape3D_vggx3")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_012" parent_id_path=PackedInt32Array(241337926) index="0" unique_id=1445307972]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_012" parent_id_path=PackedInt32Array(525764157) index="0" unique_id=1445307972]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_012/StaticBody3D" index="0" unique_id=2061562954]
 shape = SubResource("ConcavePolygonShape3D_cumm5")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_015" parent_id_path=PackedInt32Array(1907193294) index="0" unique_id=458601811]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_015" parent_id_path=PackedInt32Array(2121406438) index="0" unique_id=458601811]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_015/StaticBody3D" index="0" unique_id=122240718]
 shape = SubResource("ConcavePolygonShape3D_2jlrf")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_016" parent_id_path=PackedInt32Array(2018534841) index="0" unique_id=320651565]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_016" parent_id_path=PackedInt32Array(1526386686) index="0" unique_id=320651565]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_016/StaticBody3D" index="0" unique_id=1921425127]
 shape = SubResource("ConcavePolygonShape3D_7xo7e")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_037" parent_id_path=PackedInt32Array(2077122740) index="0" unique_id=82110575]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_037" parent_id_path=PackedInt32Array(1206297126) index="0" unique_id=82110575]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_037/StaticBody3D" index="0" unique_id=229189770]
 shape = SubResource("ConcavePolygonShape3D_eqlnk")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_038" parent_id_path=PackedInt32Array(1737206439) index="0" unique_id=764539751]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_038" parent_id_path=PackedInt32Array(1747643518) index="0" unique_id=764539751]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_038/StaticBody3D" index="0" unique_id=1435547380]
 shape = SubResource("ConcavePolygonShape3D_o84nh")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_039" parent_id_path=PackedInt32Array(1358480444) index="0" unique_id=1466995645]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_039" parent_id_path=PackedInt32Array(729689758) index="0" unique_id=1466995645]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_039/StaticBody3D" index="0" unique_id=1477451932]
 shape = SubResource("ConcavePolygonShape3D_2vylc")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_040" parent_id_path=PackedInt32Array(2037021766) index="0" unique_id=332826977]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_040" parent_id_path=PackedInt32Array(1153820640) index="0" unique_id=332826977]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_040/StaticBody3D" index="0" unique_id=1726261748]
 shape = SubResource("ConcavePolygonShape3D_4luf0")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Desk_020" parent_id_path=PackedInt32Array(14803899) index="0" unique_id=1243909475]
+[node name="StaticBody3D" type="StaticBody3D" parent="Desk_020" parent_id_path=PackedInt32Array(502782393) index="0" unique_id=1243909475]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Desk_020/StaticBody3D" index="0" unique_id=116050779]
 shape = SubResource("ConcavePolygonShape3D_q644x")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Desk_021" parent_id_path=PackedInt32Array(1261582912) index="0" unique_id=708395736]
+[node name="StaticBody3D" type="StaticBody3D" parent="Desk_021" parent_id_path=PackedInt32Array(59639968) index="0" unique_id=708395736]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Desk_021/StaticBody3D" index="0" unique_id=1174459543]
 shape = SubResource("ConcavePolygonShape3D_rs1ao")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Desk_034" parent_id_path=PackedInt32Array(1122859162) index="0" unique_id=999847645]
+[node name="StaticBody3D" type="StaticBody3D" parent="Desk_034" parent_id_path=PackedInt32Array(1557276431) index="0" unique_id=999847645]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Desk_034/StaticBody3D" index="0" unique_id=812954713]
 shape = SubResource("ConcavePolygonShape3D_o2cca")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Desk_035" parent_id_path=PackedInt32Array(1127950069) index="0" unique_id=986080518]
+[node name="StaticBody3D" type="StaticBody3D" parent="Desk_035" parent_id_path=PackedInt32Array(1429874323) index="0" unique_id=986080518]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Desk_035/StaticBody3D" index="0" unique_id=2109304429]
 shape = SubResource("ConcavePolygonShape3D_v47wj")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Desk_036" parent_id_path=PackedInt32Array(144592882) index="0" unique_id=802682838]
+[node name="StaticBody3D" type="StaticBody3D" parent="Desk_036" parent_id_path=PackedInt32Array(1774607773) index="0" unique_id=802682838]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Desk_036/StaticBody3D" index="0" unique_id=2095972664]
 shape = SubResource("ConcavePolygonShape3D_s31ab")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Desk_045" parent_id_path=PackedInt32Array(165103676) index="0" unique_id=1976747168]
+[node name="StaticBody3D" type="StaticBody3D" parent="Desk_045" parent_id_path=PackedInt32Array(319279084) index="0" unique_id=1976747168]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Desk_045/StaticBody3D" index="0" unique_id=1163558989]
 shape = SubResource("ConcavePolygonShape3D_oaeid")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Desk_050" parent_id_path=PackedInt32Array(266281631) index="0" unique_id=1499423738]
+[node name="StaticBody3D" type="StaticBody3D" parent="Desk_050" parent_id_path=PackedInt32Array(1176254338) index="0" unique_id=1499423738]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Desk_050/StaticBody3D" index="0" unique_id=169728419]
 shape = SubResource("ConcavePolygonShape3D_kn5q7")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Desk_073" parent_id_path=PackedInt32Array(1488218069) index="0" unique_id=1787743768]
+[node name="StaticBody3D" type="StaticBody3D" parent="Desk_073" parent_id_path=PackedInt32Array(1337587370) index="0" unique_id=1787743768]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Desk_073/StaticBody3D" index="0" unique_id=1142440220]
 shape = SubResource("ConcavePolygonShape3D_lsk72")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Plane" parent_id_path=PackedInt32Array(12734231) index="0" unique_id=1836098923]
+[node name="Plane" parent="." index="18" unique_id=242296611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.001, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Plane" index="0" unique_id=1836098923]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Plane/StaticBody3D" index="0" unique_id=1376431310]
 shape = SubResource("ConcavePolygonShape3D_ari0y")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="PlaneOutdoors" parent_id_path=PackedInt32Array(919289638) index="0" unique_id=1261978402]
+[node name="StaticBody3D" type="StaticBody3D" parent="PlaneOutdoors" parent_id_path=PackedInt32Array(1121161629) index="0" unique_id=1261978402]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlaneOutdoors/StaticBody3D" index="0" unique_id=460056847]
 shape = SubResource("ConcavePolygonShape3D_uc7l7")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Schrank" parent_id_path=PackedInt32Array(625868804) index="0" unique_id=1967527606]
+[node name="StaticBody3D" type="StaticBody3D" parent="Schrank" parent_id_path=PackedInt32Array(1178774446) index="0" unique_id=1967527606]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Schrank/StaticBody3D" index="0" unique_id=1740859164]
 shape = SubResource("ConcavePolygonShape3D_oqaoe")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Schrank_001" parent_id_path=PackedInt32Array(484042960) index="0" unique_id=805223738]
+[node name="StaticBody3D" type="StaticBody3D" parent="Schrank_001" parent_id_path=PackedInt32Array(730123278) index="0" unique_id=805223738]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Schrank_001/StaticBody3D" index="0" unique_id=273198052]
 shape = SubResource("ConcavePolygonShape3D_2uc8b")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Schrank_002" parent_id_path=PackedInt32Array(831217945) index="0" unique_id=261216348]
+[node name="StaticBody3D" type="StaticBody3D" parent="Schrank_002" parent_id_path=PackedInt32Array(1326675533) index="0" unique_id=261216348]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Schrank_002/StaticBody3D" index="0" unique_id=2116000970]
 shape = SubResource("ConcavePolygonShape3D_2btma")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Schrank_003" parent_id_path=PackedInt32Array(1220599593) index="0" unique_id=697156639]
+[node name="StaticBody3D" type="StaticBody3D" parent="Schrank_003" parent_id_path=PackedInt32Array(1386888627) index="0" unique_id=697156639]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Schrank_003/StaticBody3D" index="0" unique_id=1429895552]
 shape = SubResource("ConcavePolygonShape3D_8yipd")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Schrank_004" parent_id_path=PackedInt32Array(1134564234) index="0" unique_id=696465481]
+[node name="StaticBody3D" type="StaticBody3D" parent="Schrank_004" parent_id_path=PackedInt32Array(79205524) index="0" unique_id=696465481]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Schrank_004/StaticBody3D" index="0" unique_id=1964702357]
 shape = SubResource("ConcavePolygonShape3D_vjyg3")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Schrank_005" parent_id_path=PackedInt32Array(789887859) index="0" unique_id=2054599585]
+[node name="StaticBody3D" type="StaticBody3D" parent="Schrank_005" parent_id_path=PackedInt32Array(769201282) index="0" unique_id=2054599585]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Schrank_005/StaticBody3D" index="0" unique_id=1072344524]
 shape = SubResource("ConcavePolygonShape3D_ss1ob")
 
-[node name="Wall01" parent="." index="26" unique_id=547402862 groups=["hideable_wall"]]
+[node name="Wall01" parent="." index="26" unique_id=316707943 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall01" index="0" unique_id=891570305]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall01/StaticBody3D" index="0" unique_id=411669919]
 shape = SubResource("ConcavePolygonShape3D_yhc3t")
 
-[node name="Wall02" parent="." index="27" unique_id=891903693 groups=["hideable_wall"]]
+[node name="Wall02" parent="." index="27" unique_id=1252491213 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall02" index="0" unique_id=974844611]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall02/StaticBody3D" index="0" unique_id=2105410167]
 shape = SubResource("ConcavePolygonShape3D_ite3u")
 
-[node name="Wall06" parent="." index="28" unique_id=1365446040 groups=["hideable_wall"]]
+[node name="Wall06" parent="." index="28" unique_id=1646906933 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall06" index="0" unique_id=1239145344]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall06/StaticBody3D" index="0" unique_id=491479672]
 shape = SubResource("ConcavePolygonShape3D_sdpas")
 
-[node name="Wall09" parent="." index="29" unique_id=932556234 groups=["hideable_wall"]]
+[node name="Wall09" parent="." index="29" unique_id=428804807 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall09" index="0" unique_id=1776733981]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall09/StaticBody3D" index="0" unique_id=1562028000]
 shape = SubResource("ConcavePolygonShape3D_1fy8r")
 
-[node name="Wall11" parent="." index="30" unique_id=55789423 groups=["hideable_wall"]]
+[node name="Wall11" parent="." index="30" unique_id=1439336845 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall11" index="0" unique_id=1664333161]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall11/StaticBody3D" index="0" unique_id=334857321]
 shape = SubResource("ConcavePolygonShape3D_drf25")
 
-[node name="Wall13" parent="." index="31" unique_id=69801854 groups=["hideable_wall"]]
+[node name="Wall13" parent="." index="31" unique_id=2110977154 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall13" index="0" unique_id=620147211]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall13/StaticBody3D" index="0" unique_id=1818652834]
 shape = SubResource("ConcavePolygonShape3D_kwql6")
 
-[node name="Wall14" parent="." index="32" unique_id=1337735440 groups=["hideable_wall"]]
+[node name="Wall14" parent="." index="32" unique_id=1691186066 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall14" index="0" unique_id=52344351]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall14/StaticBody3D" index="0" unique_id=895132523]
 shape = SubResource("ConcavePolygonShape3D_hwh3d")
 
-[node name="Wall17" parent="." index="33" unique_id=331771756 groups=["hideable_wall"]]
+[node name="Wall17" parent="." index="33" unique_id=302512936 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall17" index="0" unique_id=1150727577]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall17/StaticBody3D" index="0" unique_id=655507111]
 shape = SubResource("ConcavePolygonShape3D_igjay")
 
-[node name="Wall18" parent="." index="34" unique_id=1225148726 groups=["hideable_wall"]]
+[node name="Wall18" parent="." index="34" unique_id=594016471 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall18" index="0" unique_id=39808453]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall18/StaticBody3D" index="0" unique_id=838743516]
 shape = SubResource("ConcavePolygonShape3D_xaajp")
 
-[node name="Wall19" parent="." index="35" unique_id=747649671 groups=["hideable_wall"]]
+[node name="Wall19" parent="." index="35" unique_id=1816596422 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall19" index="0" unique_id=1525729055]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall19/StaticBody3D" index="0" unique_id=1992503893]
 shape = SubResource("ConcavePolygonShape3D_vh33w")
 
-[node name="Wall21" parent="." index="36" unique_id=1674694070 groups=["hideable_wall"]]
+[node name="Wall21" parent="." index="36" unique_id=323371884 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall21" index="0" unique_id=1792128560]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall21/StaticBody3D" index="0" unique_id=1641892976]
 shape = SubResource("ConcavePolygonShape3D_7gj8a")
 
-[node name="Wall22" parent="." index="37" unique_id=459190027 groups=["hideable_wall"]]
+[node name="Wall22" parent="." index="37" unique_id=719472695 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall22" index="0" unique_id=155717005]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall22/StaticBody3D" index="0" unique_id=610900387]
 shape = SubResource("ConcavePolygonShape3D_cqbnc")
 
-[node name="Wall22_001" parent="." index="38" unique_id=1943686441 groups=["hideable_wall"]]
+[node name="Wall22_001" parent="." index="38" unique_id=91573076 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall22_001" index="0" unique_id=286628657]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall22_001/StaticBody3D" index="0" unique_id=1585602289]
 shape = SubResource("ConcavePolygonShape3D_8bfd6")
 
-[node name="Wall23" parent="." index="39" unique_id=1287737268 groups=["hideable_wall"]]
+[node name="Wall23" parent="." index="39" unique_id=1481739945 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall23" index="0" unique_id=582351597]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall23/StaticBody3D" index="0" unique_id=114292254]
 shape = SubResource("ConcavePolygonShape3D_5xqmo")
 
-[node name="Wall24" parent="." index="40" unique_id=876735057 groups=["hideable_wall"]]
+[node name="Wall24" parent="." index="40" unique_id=187303991 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall24" index="0" unique_id=768693344]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall24/StaticBody3D" index="0" unique_id=1619504382]
 shape = SubResource("ConcavePolygonShape3D_caoh2")
 
-[node name="Wall26" parent="." index="41" unique_id=1512626141 groups=["hideable_wall"]]
+[node name="Wall26" parent="." index="41" unique_id=1670761805 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall26" index="0" unique_id=1060490226]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall26/StaticBody3D" index="0" unique_id=32562769]
 shape = SubResource("ConcavePolygonShape3D_6556m")
 
-[node name="Wall27" parent="." index="42" unique_id=841006606 groups=["hideable_wall"]]
+[node name="Wall27" parent="." index="42" unique_id=1985802123 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall27" index="0" unique_id=1530221495]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall27/StaticBody3D" index="0" unique_id=938849029]
 shape = SubResource("ConcavePolygonShape3D_u5870")
 
-[node name="Wall28" parent="." index="43" unique_id=938489398 groups=["hideable_wall"]]
+[node name="Wall28" parent="." index="43" unique_id=1942130165 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall28" index="0" unique_id=2023835495]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall28/StaticBody3D" index="0" unique_id=2038179832]
 shape = SubResource("ConcavePolygonShape3D_exami")
 
-[node name="Wall29" parent="." index="44" unique_id=625859921 groups=["hideable_wall"]]
+[node name="Wall29" parent="." index="44" unique_id=1096718763 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall29" index="0" unique_id=1220628276]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall29/StaticBody3D" index="0" unique_id=320596138]
 shape = SubResource("ConcavePolygonShape3D_fxf8v")
 
-[node name="Wall30_001" parent="." index="45" unique_id=549320065 groups=["hideable_wall"]]
+[node name="Wall30_001" parent="." index="45" unique_id=1523477381 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall30_001" index="0" unique_id=1930170592]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall30_001/StaticBody3D" index="0" unique_id=681442851]
 shape = SubResource("ConcavePolygonShape3D_o7sct")
 
-[node name="Wall31" parent="." index="46" unique_id=1291435975 groups=["hideable_wall"]]
+[node name="Wall31" parent="." index="46" unique_id=555188792 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall31" index="0" unique_id=865662474]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall31/StaticBody3D" index="0" unique_id=2022393792]
 shape = SubResource("ConcavePolygonShape3D_ty0vk")
 
-[node name="Wall34" parent="." index="47" unique_id=633911791 groups=["hideable_wall"]]
+[node name="Wall34" parent="." index="47" unique_id=1963758536 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall34" index="0" unique_id=1290777031]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall34/StaticBody3D" index="0" unique_id=702905443]
 shape = SubResource("ConcavePolygonShape3D_3pvbj")
 
-[node name="Wall35" parent="." index="48" unique_id=1497917925 groups=["hideable_wall"]]
+[node name="Wall35" parent="." index="48" unique_id=188629421 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall35" index="0" unique_id=1302052788]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall35/StaticBody3D" index="0" unique_id=2049011064]
 shape = SubResource("ConcavePolygonShape3D_1h3km")
 
-[node name="Wall36" parent="." index="49" unique_id=1458852169 groups=["hideable_wall"]]
+[node name="Wall36" parent="." index="49" unique_id=1910002903 groups=["hideable_wall"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall36" index="0" unique_id=279572279]
 
