@@ -5,6 +5,9 @@ class_name ClickableObject
 @export var action: ClickActions.Action
 
 func _ready() -> void:
+	if get_parent() is PhysicsBody3D:
+		return
+	
 	var body := StaticBody3D.new()
 	add_child(body)
 

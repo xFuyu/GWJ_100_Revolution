@@ -40,14 +40,14 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_454ai")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5lfdw"]
-size = Vector3(0.26757813, 0.024414063, 0.25195313)
+size = Vector3(0.308, 0.079, 0.297)
 
 [node name="paper_sheet" type="RigidBody3D" unique_id=1497897785]
-mass = 0.001
+mass = 0.2
 
 [node name="Paper Sheet" type="Node3D" parent="." unique_id=1978390062]
 script = ExtResource("1_5lfdw")
-action = 1
+action = 5
 metadata/_custom_type_script = "uid://bd03whfcq0ejc"
 
 [node name="Paper" type="MeshInstance3D" parent="Paper Sheet" unique_id=1743742865]

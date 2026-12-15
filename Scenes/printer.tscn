@@ -331,7 +331,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06925215, 0, 0)
 shape = SubResource("BoxShape3D_v7fih")
 
 [node name="Printpoint" type="Node3D" parent="Printer" unique_id=658831557]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3872164, 0.06851057, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33803117, 0.027894445, -5.9604645e-08)
 
 [node name="Cube_002" type="MeshInstance3D" parent="Printer" unique_id=110437107]
 transform = Transform3D(0.9457642, 0.32485393, 0, -0.32485393, 0.9457642, 0, 0, 0, 1, 0.11161716, 0.15604879, 0)

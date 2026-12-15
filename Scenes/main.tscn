@@ -17,6 +17,10 @@ sky = SubResource("Sky_jjvhh")
 glow_enabled = true
 glow_bloom = 0.3
 
+[sub_resource type="SphereMesh" id="SphereMesh_v7fih"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_c5w5y"]
+
 [node name="Main" type="Node3D" unique_id=437325405]
 script = ExtResource("1_jjvhh")
 
@@ -29,3 +33,12 @@ shadow_enabled = true
 directional_shadow_mode = 0
 
 [node name="!!! Office Szene wird per skript geladen, Player auch -Raphi" type="Node" parent="." unique_id=588432539]
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1523508169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.965, 3, 3.175)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1530792418]
+mesh = SubResource("SphereMesh_v7fih")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1873707795]
+shape = SubResource("SphereShape3D_c5w5y")
