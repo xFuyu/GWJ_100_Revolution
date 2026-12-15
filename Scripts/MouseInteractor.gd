@@ -20,10 +20,15 @@ func _physics_process(_delta: float) -> void:
 		return
 
 	if Input.is_action_just_pressed("click_left"):
-		handle_click()
+		handle_click(0)
+	
+	
+	if Input.is_action_just_pressed("click_right"):
+		handle_click(1)
+		
 	update_hover()
 
-func handle_click() -> void:
+func handle_click(mouse_button_index: int) -> void:
 	var mouse: Vector2 = camera.get_viewport().get_mouse_position()
 	var from: Vector3 = camera.project_ray_origin(mouse)
 	var to: Vector3 = from + camera.project_ray_normal(mouse) * RAY_LENGTH
@@ -37,7 +42,7 @@ func handle_click() -> void:
 	if result:
 		var target := find_clickable(result.collider)
 		if target:
-			target.click()
+			target.click(mouse_button_index)
 
 func update_hover() -> void:
 	var target: ClickableObject = get_hovered_clickable()

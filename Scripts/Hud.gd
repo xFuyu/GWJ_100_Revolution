@@ -1,7 +1,7 @@
 extends Control
 class_name Hud
 
-var game_manager: GameManager
+var game_manager = GameManager
 
 @onready var day_label: RichTextLabel = $CanvasLayer/DayLabel
 @onready var time_label: RichTextLabel = $CanvasLayer/TimeLabel
@@ -20,6 +20,3 @@ func _process(_delta: float) -> void:
 func update_hud() -> void:
 	day_label.set("text", "Day: " + str(game_manager.current_day))
 	time_label.set("text", game_manager.current_time.time_to_string())
-
-func setup(gm: GameManager):
-	game_manager = gm

@@ -4,7 +4,7 @@ class_name Bootlicker
 @export var movement_speed: float = 4.0
 @onready var navigation_agent: NavigationAgent3D = get_node("NavigationAgent3D")
 
-var game_manager: GameManager
+var game_manager = GameManager
 
 var stress:float = randf_range(0, 10)
 var stressability: float = randf_range(1, 3) # Multiplyer for all Stress gain
@@ -30,7 +30,8 @@ func _physics_process(_delta):
 
 	var next_path_position: Vector3 = navigation_agent.get_next_path_position()
 	var next_look_position: Vector3 = Vector3(next_path_position.x, 0.85, next_path_position.z)
-	look_at(next_look_position)
+	if (position != next_look_position):
+		look_at(next_look_position)
 	
 	var new_velocity: Vector3 = global_position.direction_to(next_path_position) * movement_speed
 	if navigation_agent.avoidance_enabled:

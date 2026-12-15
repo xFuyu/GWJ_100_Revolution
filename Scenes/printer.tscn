@@ -318,8 +318,10 @@ script = ExtResource("1_v7fih")
 
 [node name="Printer" type="Node3D" parent="." unique_id=1409299511 node_paths=PackedStringArray("outline_targets")]
 script = ExtResource("1_di2n8")
-action = 4
+action_left = 4
 outline_targets = [NodePath("Cube"), NodePath("Cube_002")]
+push_force = 0.0
+pull_force = 0.0
 metadata/_custom_type_script = "uid://bd03whfcq0ejc"
 
 [node name="Cube" type="MeshInstance3D" parent="Printer" unique_id=835275166]

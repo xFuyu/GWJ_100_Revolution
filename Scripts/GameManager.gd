@@ -1,5 +1,4 @@
 extends Node
-class_name GameManager
 
 var current_day: int = 1
 var current_time: TimeClass = TimeClass.new()
@@ -12,19 +11,10 @@ var productivity: int = 50
 
 @onready var bootlicker_manager: BootlickerManager = BootlickerManager.new()
 
-
-
-@export var offset:Vector3 = Vector3(12, 12, 12)
-
+#@export var offset:Vector3 = Vector3(12, 12, 12)
 
 
 func _ready() -> void:
-	
-	# Setup
-	hud.setup(self)
-	camera.setup(self)
-	bootlicker_manager.setup(self)
-	
 	# Add as Children
 	add_child(player)
 	add_child(stage)

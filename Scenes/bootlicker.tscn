@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cyfh4x1ocpg2e"]
 
 [ext_resource type="Script" uid="uid://dwex60dkasa66" path="res://Scripts/bootlicker.gd" id="1_gd1vr"]
+[ext_resource type="Script" uid="uid://bd03whfcq0ejc" path="res://Scripts/ClickableObject.gd" id="2_qqony"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xo7e"]
 albedo_color = Color(0.6627451, 0.23137255, 0.23137255, 1)
@@ -18,7 +19,11 @@ radius = 0.4
 [node name="Bootlicker" type="CharacterBody3D" unique_id=7224530]
 script = ExtResource("1_gd1vr")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1403497701]
+[node name="ClickableObject" type="Node3D" parent="." unique_id=886744505]
+script = ExtResource("2_qqony")
+metadata/_custom_type_script = "uid://bd03whfcq0ejc"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ClickableObject" unique_id=1403497701]
 layers = 2
 mesh = SubResource("CylinderMesh_cumm5")
 

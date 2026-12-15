@@ -1,7 +1,7 @@
 extends Node
 class_name BootlickerManager
 
-var game_manager: GameManager
+var game_manager = GameManager
 
 @onready var bootlicker_scene:PackedScene = preload("res://Scenes/bootlicker.tscn")
 
@@ -28,11 +28,3 @@ func _ready() -> void:
 		bootlicker_list.append(bootlicker)
 		bootlicker.position = spawnpoint.position
 		bootlicker.set_movement_target(bootlicker_pois[randi_range(0, bootlicker_pois.size()-1)].position)
-
-
-func _process(delta: float) -> void:
-	pass
-
-
-func setup(gm: GameManager):
-	game_manager = gm

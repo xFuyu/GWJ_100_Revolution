@@ -9,8 +9,10 @@ var mouse_interactor: MouseInteractor
 var player: CharacterBody3D
 var initialized: bool = false
 
-func setup(gm: GameManager) -> void:
-	player = gm.player
+var game_manager = GameManager
+
+func _ready() -> void:
+	player = game_manager.player
 	wall_occlusion = get_node_or_null("WallOcclusionHandler") as WallOcclusionHandler
 	mouse_interactor = get_node_or_null("MouseInteractor") as MouseInteractor
 

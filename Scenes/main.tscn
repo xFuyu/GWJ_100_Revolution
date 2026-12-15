@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://b4tq6fvbx7n01"]
 
-[ext_resource type="Script" uid="uid://ysf8rgcf3d6y" path="res://Scripts/GameManager.gd" id="1_jjvhh"]
 [ext_resource type="Script" uid="uid://bd03whfcq0ejc" path="res://Scripts/ClickableObject.gd" id="2_bo1nx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8gbba"]
@@ -23,7 +22,6 @@ glow_bloom = 0.3
 [sub_resource type="SphereMesh" id="SphereMesh_v7fih"]
 
 [node name="Main" type="Node3D" unique_id=437325405]
-script = ExtResource("1_jjvhh")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=740767223]
 environment = SubResource("Environment_kry3j")
@@ -33,17 +31,19 @@ transform = Transform3D(0.577234, -0.59091854, 0.56357443, -0.08412087, 0.643462
 shadow_enabled = true
 directional_shadow_mode = 0
 
-[node name="!!! Office Szene wird per skript geladen, Player auch -Raphi" type="Node" parent="." unique_id=588432539]
-
-[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1523508169]
+[node name="Ball" type="RigidBody3D" parent="." unique_id=1523508169]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.965, 3, 3.175)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1873707795]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ball" unique_id=1873707795]
 shape = SubResource("SphereShape3D_c5w5y")
 
-[node name="ClickableObject" type="Node3D" parent="RigidBody3D" unique_id=1818904148]
+[node name="ClickableObject" type="Node3D" parent="Ball" unique_id=1818904148]
 script = ExtResource("2_bo1nx")
+action_left = 6
+action_right = 7
+push_force = 5.0
+pull_force = 5.0
 metadata/_custom_type_script = "uid://bd03whfcq0ejc"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D/ClickableObject" unique_id=1530792418]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ball/ClickableObject" unique_id=1530792418]
 mesh = SubResource("SphereMesh_v7fih")

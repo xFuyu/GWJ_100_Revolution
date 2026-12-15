@@ -2,12 +2,19 @@
 extends Node3D
 class_name ClickableObject
 
-@export var action: ClickActions.Action
+@export var action_left: ClickActions.Action
+@export var action_right: ClickActions.Action
 @export var outline_targets: Array[GeometryInstance3D] = []
 
+var game_manager: GameManager
+
 var _meshes: Array[GeometryInstance3D] = []
+@export var push_force: float = 3
+@export var pull_force: float = 3
 
 func _ready() -> void:
+	
+	
 	if Engine.is_editor_hint():
 		return
 
@@ -26,8 +33,11 @@ func _ready() -> void:
 			shape.transform = child.transform
 			body.add_child(shape)
 
-func click() -> void:
-	ClickActions.run(action, self)
+func click(mouse_button_index: int) -> void:
+	if(mouse_button_index == 0):
+		ClickActions.run(action_left, self)
+	if(mouse_button_index == 1):
+		ClickActions.run(action_right, self)
 
 func start_hover(outline_mat: Material = null) -> void:
 	_set_outline(outline_mat)
