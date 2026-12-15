@@ -10,15 +10,21 @@ var game_manager = GameManager
 
 var stress:float = randf_range(0, 10)
 var stressability: float = randf_range(1, 3) # Multiplyer for all Stress gain
+@export var is_in_smoking_area: bool = false
+
 
 enum STATE {IDLE, PRINTING, SMOKING}
-var current_state: STATE = STATE.IDLE
+@export var current_state: STATE = STATE.IDLE
 
 var smoking_point: Vector3 = Vector3(8.735, 0.85, 26.181)
+var printing_point: Vector3 = Vector3(-4.366, 0.85, 2.594)
 
+# For lerping the lookat (smooth)
+@onready var look_at_target: Node3D = Node3D.new()
 
 func _ready() -> void:
 	navigation_agent.velocity_computed.connect(Callable(_on_velocity_computed))
+	add_child(look_at_target)
 
 
 func set_movement_target(movement_target: Vector3):
@@ -32,9 +38,14 @@ func _physics_process(_delta):
 		return
 
 	var next_path_position: Vector3 = navigation_agent.get_next_path_position()
+	
+	
+	# Look smoothly towards the next movement target
 	var next_look_position: Vector3 = Vector3(next_path_position.x, 0.85, next_path_position.z)
 	if (position != next_look_position):
-		look_at(next_look_position)
+		look_at_target.look_at_from_position(position, next_look_position)
+	if(rotation != look_at_target.global_rotation):
+		rotation = lerp(rotation, look_at_target.global_rotation, 0.1)
 	
 	var new_velocity: Vector3 = global_position.direction_to(next_path_position) * movement_speed
 	if navigation_agent.avoidance_enabled:
@@ -46,7 +57,6 @@ func _process(delta: float) -> void:
 		if(stress >= 100):
 			set_state(STATE.SMOKING)
 			stress = 0
-
 
 
 
@@ -68,6 +78,8 @@ func _on_state_change(previous_state: STATE):
 		set_movement_target(smoking_point)
 	if(current_state == STATE.IDLE):
 		set_movement_target(global_position)
+	if(current_state == STATE.PRINTING):
+		set_movement_target(printing_point)
 
 func finish_state(state: STATE) -> bool:
 	if(state == STATE.SMOKING):

@@ -5,6 +5,9 @@ const RAY_LENGTH: float = 1000.0
 
 @export var outline_material: Material
 
+var cursor_normal := load("res://Art/Cursor/Normal-Select.png")
+var cursor_hand := load("res://Art/Cursor/Link-Select.png")
+
 var camera: Camera3D
 var player: CharacterBody3D
 var wall_occlusion: WallOcclusionHandler
@@ -21,8 +24,6 @@ func _physics_process(_delta: float) -> void:
 
 	if Input.is_action_just_pressed("click_left"):
 		handle_click(0)
-	
-	
 	if Input.is_action_just_pressed("click_right"):
 		handle_click(1)
 		
@@ -51,11 +52,14 @@ func update_hover() -> void:
 
 	if is_instance_valid(hovered):
 		set_outline(hovered, null)
+		Input.set_custom_mouse_cursor(cursor_normal)
+
 
 	hovered = target
 
 	if is_instance_valid(hovered):
 		set_outline(hovered, outline_material)
+		Input.set_custom_mouse_cursor(cursor_hand)
 
 func get_hovered_clickable() -> ClickableObject:
 	var mouse: Vector2 = camera.get_viewport().get_mouse_position()

@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dfxm4nqpw68fo" path="res://Art/Sprites/anger.png" id="3_242vy"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xo7e"]
-albedo_color = Color(0.6627451, 0.23137255, 0.23137255, 1)
+albedo_color = Color(0.93333334, 0.6313726, 0.3764706, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_cumm5"]
 material = SubResource("StandardMaterial3D_7xo7e")
@@ -68,6 +68,7 @@ mesh = SubResource("CylinderMesh_cumm5")
 shape = SubResource("CylinderShape3D_2jlrf")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=437228162]
+avoidance_enabled = true
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1011659157]
 light_color = Color(0.9842146, 1.92523e-06, 0.5551902, 1)

@@ -25,3 +25,6 @@ shape = SubResource("CylinderShape3D_jjgbg")
 layers = 2
 mesh = SubResource("CylinderMesh_bo1nx")
 surface_material_override/0 = SubResource("StandardMaterial3D_v0iea")
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=1106572892]
+radius = 0.4
