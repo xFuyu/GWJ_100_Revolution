@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dwex60dkasa66" path="res://Scripts/bootlicker.gd" id="1_gd1vr"]
 [ext_resource type="Script" uid="uid://bd03whfcq0ejc" path="res://Scripts/ClickableObject.gd" id="2_qqony"]
+[ext_resource type="Texture2D" uid="uid://dfxm4nqpw68fo" path="res://Art/Sprites/anger.png" id="3_242vy"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xo7e"]
 albedo_color = Color(0.6627451, 0.23137255, 0.23137255, 1)
@@ -16,23 +17,74 @@ height = 1.7
 height = 1.7
 radius = 0.4
 
-[node name="Bootlicker" type="CharacterBody3D" unique_id=7224530]
-script = ExtResource("1_gd1vr")
+[sub_resource type="Curve" id="Curve_242vy"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
-[node name="ClickableObject" type="Node3D" parent="." unique_id=886744505]
+[sub_resource type="CurveTexture" id="CurveTexture_ebmjs"]
+curve = SubResource("Curve_242vy")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ymmea"]
+inherit_velocity_ratio = 0.13
+direction = Vector3(0, 1, 0)
+spread = 100.0
+initial_velocity_min = 3.55
+initial_velocity_max = 3.55
+damping_min = 16.557001
+damping_max = 16.557001
+scale_over_velocity_min = 200.0
+scale_over_velocity_max = 258.33
+alpha_curve = SubResource("CurveTexture_ebmjs")
+turbulence_noise_scale = 8.205
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ymmea"]
+transparency = 1
+albedo_texture = ExtResource("3_242vy")
+emission_enabled = true
+emission_texture = ExtResource("3_242vy")
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_shanh"]
+material = SubResource("StandardMaterial3D_ymmea")
+size = Vector2(0.3, 0.3)
+
+[node name="Bootlicker" type="CharacterBody3D" unique_id=732772713 groups=["bootlicker"]]
+script = ExtResource("1_gd1vr")
+metadata/_custom_type_script = "uid://dwex60dkasa66"
+
+[node name="Bootlicker Target" type="Node3D" parent="." unique_id=1748113914 node_paths=PackedStringArray("outline_targets")]
 script = ExtResource("2_qqony")
+action_left = 8
+outline_targets = [NodePath("MeshInstance3D")]
+push_force = 0.0
+pull_force = 0.0
 metadata/_custom_type_script = "uid://bd03whfcq0ejc"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ClickableObject" unique_id=1403497701]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bootlicker Target" unique_id=182337725]
 layers = 2
 mesh = SubResource("CylinderMesh_cumm5")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=100807561]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=630764722]
 shape = SubResource("CylinderShape3D_2jlrf")
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1745232838]
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=437228162]
 
-[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=91498063]
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1011659157]
 light_color = Color(0.9842146, 1.92523e-06, 0.5551902, 1)
 light_energy = 5.55
 light_cull_mask = 4294967293
+
+[node name="CPUParticles3D" type="GPUParticles3D" parent="." unique_id=1505650205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95350647, 0)
+sorting_offset = 1.0
+emitting = false
+amount = 3
+lifetime = 0.4
+interp_to_end = 1.0
+one_shot = true
+speed_scale = 0.4
+randomness = 1.0
+fixed_fps = 0
+collision_base_size = 0.0
+process_material = SubResource("ParticleProcessMaterial_ymmea")
+draw_pass_1 = SubResource("QuadMesh_shanh")

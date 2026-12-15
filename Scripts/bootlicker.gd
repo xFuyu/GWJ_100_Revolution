@@ -2,6 +2,8 @@ extends CharacterBody3D
 class_name Bootlicker
 
 @export var movement_speed: float = 4.0
+@export var bootlicker_name: String
+@export var job_title: String
 @onready var navigation_agent: NavigationAgent3D = get_node("NavigationAgent3D")
 
 var game_manager = GameManager
@@ -13,6 +15,7 @@ enum STATE {IDLE, PRINTING, SMOKING}
 var current_state: STATE = STATE.IDLE
 
 var smoking_point: Vector3 = Vector3(8.735, 0.85, 26.181)
+
 
 func _ready() -> void:
 	navigation_agent.velocity_computed.connect(Callable(_on_velocity_computed))
@@ -38,6 +41,11 @@ func _physics_process(_delta):
 		navigation_agent.set_velocity(new_velocity)
 	else:
 		_on_velocity_computed(new_velocity)
+		
+func _process(delta: float) -> void:
+		if(stress >= 100):
+			set_state(STATE.SMOKING)
+			stress = 0
 
 
 
@@ -66,5 +74,10 @@ func finish_state(state: STATE) -> bool:
 		print("Zigarette ausdruecken")
 	return true
 
-func setup(gm: GameManager):
-	game_manager = gm
+func increase_stress(amount: float):
+	stress += amount * stressability
+	
+func talk():
+	increase_stress(3)
+	$CPUParticles3D.restart(false)
+	print("Talking to: " + bootlicker_name + "current stress: " + str(stress))

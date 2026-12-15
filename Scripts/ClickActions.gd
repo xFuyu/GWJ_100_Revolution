@@ -1,7 +1,7 @@
 @tool
 class_name ClickActions
 
-enum Action { NOTHING, PRINT_NAME, HIDE, DELETE, PRINT_PAPER, PICKUP, PUSH, PULL}
+enum Action { NOTHING, PRINT_NAME, HIDE, DELETE, PRINT_PAPER, PICKUP, PUSH, PULL, TALK}
 
 static func run(action: Action, target: ClickableObject) -> void:
 	match action:
@@ -25,5 +25,7 @@ static func run(action: Action, target: ClickableObject) -> void:
 			if(target.get_parent().is_class("RigidBody3D")):
 				print("pulling: " + target.get_parent().name)
 				target.get_parent().apply_impulse(((target.global_position - GameManager.player.global_position - Vector3(0, -1, 0)).normalized()) * -target.pull_force)
-		
+		Action.TALK:
+			if(target.get_parent().is_in_group("bootlicker")):
+				target.get_parent().talk()
 			
