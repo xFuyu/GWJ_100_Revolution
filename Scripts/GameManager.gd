@@ -19,16 +19,20 @@ var productivity: int = 50
 
 
 func _ready() -> void:
+	
+	# Setup
 	hud.setup(self)
 	camera.setup(self)
 	bootlicker_manager.setup(self)
+	
+	# Add as Children
 	add_child(player)
 	add_child(stage)
 	add_child(camera)
 	add_child(bootlicker_manager)
 	camera.add_child(hud)
 	
-	
+	# Time Setup
 	current_time.set_time(7, 30)
 	hud.update_hud()
 

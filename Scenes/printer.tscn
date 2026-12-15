@@ -316,9 +316,10 @@ shadow_mesh = SubResource("ArrayMesh_jg4q7")
 [node name="Printer" type="Node3D" unique_id=2132707628]
 script = ExtResource("1_v7fih")
 
-[node name="Printer" type="Node3D" parent="." unique_id=1409299511]
+[node name="Printer" type="Node3D" parent="." unique_id=1409299511 node_paths=PackedStringArray("outline_targets")]
 script = ExtResource("1_di2n8")
 action = 4
+outline_targets = [NodePath("Cube"), NodePath("Cube_002")]
 metadata/_custom_type_script = "uid://bd03whfcq0ejc"
 
 [node name="Cube" type="MeshInstance3D" parent="Printer" unique_id=835275166]

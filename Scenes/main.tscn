@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b4tq6fvbx7n01"]
 
 [ext_resource type="Script" uid="uid://ysf8rgcf3d6y" path="res://Scripts/GameManager.gd" id="1_jjvhh"]
+[ext_resource type="Script" uid="uid://bd03whfcq0ejc" path="res://Scripts/ClickableObject.gd" id="2_bo1nx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8gbba"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -17,9 +18,9 @@ sky = SubResource("Sky_jjvhh")
 glow_enabled = true
 glow_bloom = 0.3
 
-[sub_resource type="SphereMesh" id="SphereMesh_v7fih"]
-
 [sub_resource type="SphereShape3D" id="SphereShape3D_c5w5y"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_v7fih"]
 
 [node name="Main" type="Node3D" unique_id=437325405]
 script = ExtResource("1_jjvhh")
@@ -37,8 +38,12 @@ directional_shadow_mode = 0
 [node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1523508169]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.965, 3, 3.175)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1530792418]
-mesh = SubResource("SphereMesh_v7fih")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1873707795]
 shape = SubResource("SphereShape3D_c5w5y")
+
+[node name="ClickableObject" type="Node3D" parent="RigidBody3D" unique_id=1818904148]
+script = ExtResource("2_bo1nx")
+metadata/_custom_type_script = "uid://bd03whfcq0ejc"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D/ClickableObject" unique_id=1530792418]
+mesh = SubResource("SphereMesh_v7fih")

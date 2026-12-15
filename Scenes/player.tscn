@@ -12,7 +12,7 @@ bottom_radius = 0.4
 height = 1.7
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v0iea"]
-albedo_color = Color(0.7004109, 0.40565944, 0.6230861, 1)
+albedo_color = Color(0.22352941, 0.47058824, 0.65882355, 1)
 
 [node name="Player" type="CharacterBody3D" unique_id=2045034074]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0, 0)

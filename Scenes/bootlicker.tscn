@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dwex60dkasa66" path="res://Scripts/bootlicker.gd" id="1_gd1vr"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xo7e"]
-albedo_color = Color(8.663535e-07, 0.5974794, 0.4936139, 1)
+albedo_color = Color(0.6627451, 0.23137255, 0.23137255, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_cumm5"]
 material = SubResource("StandardMaterial3D_7xo7e")

@@ -3,11 +3,19 @@ extends Node3D
 class_name ClickableObject
 
 @export var action: ClickActions.Action
+@export var outline_targets: Array[GeometryInstance3D] = []
+
+var _meshes: Array[GeometryInstance3D] = []
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
+	_meshes = _resolve_outline_targets()
+
 	if get_parent() is PhysicsBody3D:
 		return
-	
+
 	var body := StaticBody3D.new()
 	add_child(body)
 
@@ -21,8 +29,27 @@ func _ready() -> void:
 func click() -> void:
 	ClickActions.run(action, self)
 
-func start_hover() -> void:
-	pass
+func start_hover(outline_mat: Material = null) -> void:
+	_set_outline(outline_mat)
 
 func stop_hover() -> void:
-	pass
+	_set_outline(null)
+
+func _set_outline(material: Material) -> void:
+	for mesh in _meshes:
+		if is_instance_valid(mesh):
+			mesh.material_overlay = material
+
+func _resolve_outline_targets() -> Array[GeometryInstance3D]:
+	if not outline_targets.is_empty():
+		return outline_targets
+	var search_root: Node = get_parent() if get_parent() is PhysicsBody3D else self
+	return _find_geometry(search_root)
+
+func _find_geometry(node: Node) -> Array[GeometryInstance3D]:
+	var found: Array[GeometryInstance3D] = []
+	if node is GeometryInstance3D:
+		found.append(node)
+	for child in node.get_children():
+		found.append_array(_find_geometry(child))
+	return found
