@@ -1,0 +1,69 @@
+extends CharacterBody3D
+class_name Bootlicker
+
+@export var movement_speed: float = 4.0
+@onready var navigation_agent: NavigationAgent3D = get_node("NavigationAgent3D")
+
+var game_manager: GameManager
+
+var stress:float = randf_range(0, 10)
+var stressability: float = randf_range(1, 3) # Multiplyer for all Stress gain
+
+enum STATE {IDLE, PRINTING, SMOKING}
+var current_state: STATE = STATE.IDLE
+
+var smoking_point: Vector3 = Vector3(8.735, 0.85, 26.181)
+
+func _ready() -> void:
+	navigation_agent.velocity_computed.connect(Callable(_on_velocity_computed))
+
+
+func set_movement_target(movement_target: Vector3):
+	navigation_agent.set_target_position(movement_target)
+
+func _physics_process(_delta):
+	# Do not query when the map has never synchronized and is empty.
+	if NavigationServer3D.map_get_iteration_id(navigation_agent.get_navigation_map()) == 0:
+		return
+	if navigation_agent.is_navigation_finished():
+		return
+
+	var next_path_position: Vector3 = navigation_agent.get_next_path_position()
+	var next_look_position: Vector3 = Vector3(next_path_position.x, 0.85, next_path_position.z)
+	look_at(next_look_position)
+	
+	var new_velocity: Vector3 = global_position.direction_to(next_path_position) * movement_speed
+	if navigation_agent.avoidance_enabled:
+		navigation_agent.set_velocity(new_velocity)
+	else:
+		_on_velocity_computed(new_velocity)
+
+
+
+
+func _on_velocity_computed(safe_velocity: Vector3):
+	velocity = safe_velocity
+	move_and_slide()
+
+func set_state(target_state: STATE):
+	if(target_state == current_state):
+		return
+	
+	var previous_state: STATE = current_state
+	if(finish_state(current_state)):
+		current_state = target_state
+	_on_state_change(previous_state)
+
+func _on_state_change(previous_state: STATE):
+	if(current_state == STATE.SMOKING):
+		set_movement_target(smoking_point)
+	if(current_state == STATE.IDLE):
+		set_movement_target(global_position)
+
+func finish_state(state: STATE) -> bool:
+	if(state == STATE.SMOKING):
+		print("Zigarette ausdruecken")
+	return true
+
+func setup(gm: GameManager):
+	game_manager = gm

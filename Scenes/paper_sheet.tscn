@@ -1,0 +1,58 @@
+[gd_scene format=4 uid="uid://umgcbr2tarlg"]
+
+[ext_resource type="Script" uid="uid://bd03whfcq0ejc" path="res://Scripts/ClickableObject.gd" id="1_5lfdw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iemwx"]
+resource_name = "Paper"
+cull_mode = 2
+albedo_color = Color(0.87451, 0.96470594, 0.96078444, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_454ai"]
+_surfaces = [{
+"aabb": AABB(-0.012768279, -0.13560109, -0.12702052, 0.025536558, 0.27120218, 0.25404105),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
+"name": "Paper",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_001ow"]
+resource_name = "Printer_Cube_004"
+_surfaces = [{
+"aabb": AABB(-0.012768279, -0.13560109, -0.12702052, 0.025536558, 0.27120218, 0.25404105),
+"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_iemwx"),
+"name": "Paper",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_454ai")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5lfdw"]
+size = Vector3(0.26757813, 0.024414063, 0.25195313)
+
+[node name="paper_sheet" type="RigidBody3D" unique_id=1497897785]
+mass = 0.001
+
+[node name="Paper Sheet" type="Node3D" parent="." unique_id=1978390062]
+script = ExtResource("1_5lfdw")
+action = 1
+metadata/_custom_type_script = "uid://bd03whfcq0ejc"
+
+[node name="Paper" type="MeshInstance3D" parent="Paper Sheet" unique_id=1743742865]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("ArrayMesh_001ow")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1196322471]
+shape = SubResource("BoxShape3D_5lfdw")

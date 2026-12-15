@@ -1,7 +1,7 @@
 @tool
 class_name ClickActions
 
-enum Action { NOTHING, PRINT_NAME, HIDE, DELETE }
+enum Action { NOTHING, PRINT_NAME, HIDE, DELETE, PRINT_PAPER}
 
 static func run(action: Action, target: ClickableObject) -> void:
 	match action:
@@ -11,3 +11,5 @@ static func run(action: Action, target: ClickableObject) -> void:
 			target.hide()
 		Action.DELETE:
 			target.queue_free()
+		Action.PRINT_PAPER:
+			target.get_parent().print_paper()

@@ -10,20 +10,31 @@ var productivity: int = 50
 @onready var camera:Camera3D = preload("res://Scenes/camera.tscn").instantiate()
 @onready var hud:Hud = preload("res://Scenes/hud.tscn").instantiate()
 
+@onready var bootlicker_manager: BootlickerManager = BootlickerManager.new()
+
+
+
 @export var offset:Vector3 = Vector3(12, 12, 12)
+
+
 
 func _ready() -> void:
 	hud.setup(self)
 	camera.setup(self)
+	bootlicker_manager.setup(self)
 	add_child(player)
 	add_child(stage)
 	add_child(camera)
+	add_child(bootlicker_manager)
 	camera.add_child(hud)
+	
 	
 	current_time.set_time(7, 30)
 	hud.update_hud()
 
 	player.position.y += 2
+	
+	
 
 func _process(_delta: float) -> void:
 	if(Input.is_action_just_pressed("ui_page_up")):

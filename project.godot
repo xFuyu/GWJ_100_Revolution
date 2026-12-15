@@ -27,6 +27,8 @@ import/blender/enabled=false
 [global_group]
 
 hideable_wall=""
+bootlicker_spawnpoint="Group of Spawnpoints for Bootlickers"
+bootlicker_poi="Points of Interest for Bootlickers"
 
 [gui]
 
