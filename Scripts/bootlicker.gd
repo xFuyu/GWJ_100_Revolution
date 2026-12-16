@@ -16,6 +16,7 @@ var stressability: float = randf_range(1, 3) # Multiplyer for all Stress gain
 enum STATE {IDLE, PRINTING, SMOKING}
 @export var current_state: STATE = STATE.IDLE
 
+var spawn_point: Node3D = Node3D.new()
 var smoking_point: Vector3 = Vector3(8.735, 0.85, 26.181)
 var printing_point: Vector3 = Vector3(-4.366, 0.85, 2.594)
 
@@ -53,16 +54,20 @@ func _physics_process(_delta):
 	else:
 		_on_velocity_computed(new_velocity)
 		
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 		if(stress >= 100):
 			set_state(STATE.SMOKING)
-			stress = 0
 
 
 
 func _on_velocity_computed(safe_velocity: Vector3):
 	velocity = safe_velocity
 	move_and_slide()
+	for i in get_slide_collision_count():
+		var c := get_slide_collision(i)
+		var body := c.get_collider()
+		if body is RigidBody3D:
+			body.apply_central_impulse(-c.get_normal() * 0.5)
 
 func set_state(target_state: STATE):
 	if(target_state == current_state):
@@ -73,11 +78,11 @@ func set_state(target_state: STATE):
 		current_state = target_state
 	_on_state_change(previous_state)
 
-func _on_state_change(previous_state: STATE):
+func _on_state_change(_previous_state: STATE):
 	if(current_state == STATE.SMOKING):
 		set_movement_target(smoking_point)
 	if(current_state == STATE.IDLE):
-		set_movement_target(global_position)
+		set_movement_target(spawn_point.position)
 	if(current_state == STATE.PRINTING):
 		set_movement_target(printing_point)
 
@@ -93,3 +98,15 @@ func talk():
 	increase_stress(3)
 	$CPUParticles3D.restart(false)
 	print("Talking to: " + bootlicker_name + "current stress: " + str(stress))
+	
+func start_smoking():
+	var timer: Timer = Timer.new()
+	add_child(timer)
+	timer.connect("timeout", func(): stress = 0; set_state(STATE.PRINTING); timer.queue_free())
+	timer.start(10)
+	
+func start_printing():
+	var timer: Timer = Timer.new()
+	add_child(timer)
+	timer.connect("timeout", func(): increase_stress(10); set_state(STATE.SMOKING); timer.queue_free())
+	timer.start(10)

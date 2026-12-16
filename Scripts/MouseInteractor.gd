@@ -5,6 +5,8 @@ const RAY_LENGTH: float = 1000.0
 
 @export var outline_material: Material
 
+var game_manager = GameManager
+
 var cursor_normal := load("res://Art/Cursor/Normal-Select.png")
 var cursor_hand := load("res://Art/Cursor/Link-Select.png")
 
@@ -12,6 +14,8 @@ var camera: Camera3D
 var player: CharacterBody3D
 var wall_occlusion: WallOcclusionHandler
 var hovered: ClickableObject = null
+
+var exclude_list: Array[RID]
 
 func setup(cam: Camera3D, target_player: CharacterBody3D, occlusion: WallOcclusionHandler) -> void:
 	camera = cam
@@ -34,6 +38,7 @@ func handle_click(mouse_button_index: int) -> void:
 	var from: Vector3 = camera.project_ray_origin(mouse)
 	var to: Vector3 = from + camera.project_ray_normal(mouse) * RAY_LENGTH
 	var exclude: Array[RID] = [player.get_rid()]
+	exclude.append_array(exclude_list)
 	var result: Dictionary = RaycastHelper.cast(camera.get_world_3d(), from, to, exclude)
 
 	while result and wall_occlusion and wall_occlusion.is_collider_hidden(result.collider):
@@ -66,6 +71,7 @@ func get_hovered_clickable() -> ClickableObject:
 	var from: Vector3 = camera.project_ray_origin(mouse)
 	var to: Vector3 = from + camera.project_ray_normal(mouse) * RAY_LENGTH
 	var exclude: Array[RID] = [player.get_rid()]
+	exclude.append_array(exclude_list)
 	var result: Dictionary = RaycastHelper.cast(camera.get_world_3d(), from, to, exclude)
 
 	while result and wall_occlusion and wall_occlusion.is_collider_hidden(result.collider):
@@ -102,3 +108,10 @@ func find_clickable(collider: Node) -> ClickableObject:
 		if c is ClickableObject:
 			return c
 	return null
+	
+func _ready() -> void:
+	for object: Node in get_tree().get_nodes_in_group("bootlicker_area_collision_shape"):
+		if object is CollisionObject3D:
+			exclude_list.append(object.get_rid())
+		elif object.get_parent() is CollisionObject3D:
+			exclude_list.append(object.get_parent().get_rid())

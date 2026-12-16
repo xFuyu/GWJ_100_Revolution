@@ -18,5 +18,5 @@ func _process(_delta: float) -> void:
 
 
 func update_hud() -> void:
-	day_label.set("text", "Day: " + str(game_manager.current_day))
+	day_label.set("text", "Day " + str(game_manager.current_day))
 	time_label.set("text", game_manager.current_time.time_to_string())
