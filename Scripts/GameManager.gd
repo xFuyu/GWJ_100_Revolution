@@ -9,6 +9,7 @@ var productivity: int = 50
 @onready var camera:Camera3D = preload("res://Scenes/camera.tscn").instantiate()
 @onready var hud:Hud = preload("res://Scenes/hud.tscn").instantiate()
 @onready var bootlicker_manager: BootlickerManager = BootlickerManager.new()
+@onready var objective_manager: ObjectiveManager = ObjectiveManager.new()
 
 @onready var shift_timer: Timer = Timer.new()
 
@@ -18,6 +19,7 @@ func _ready() -> void:
 	add_child(stage)
 	add_child(camera)
 	add_child(bootlicker_manager)
+	add_child(objective_manager)
 	add_child(shift_timer)
 	camera.add_child(hud) # HUD als Kind der Kamera
 	

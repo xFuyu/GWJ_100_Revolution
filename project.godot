@@ -37,6 +37,7 @@ bootlicker_poi="Points of Interest for Bootlickers"
 bootlicker="Group for Bootlicker NPCS"
 bootlicker_area=""
 bootlicker_area_collision_shape=""
+printer=""
 
 [gui]
 

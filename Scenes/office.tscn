@@ -1833,7 +1833,7 @@ transform = Transform3D(-2.1855695e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855695e-07, -1
 [node name="Workplace62" parent="Workplaces" unique_id=1783251077 instance=ExtResource("1_a0wae")]
 transform = Transform3D(-2.1855695e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855695e-07, -11.5, 0, 18)
 
-[node name="Printer" parent="." unique_id=2132707628 instance=ExtResource("2_llmbb")]
+[node name="Printer" parent="." unique_id=2132707628 groups=["printer"] instance=ExtResource("2_llmbb")]
 transform = Transform3D(-1.7130554, 0, 1.4976004e-07, 0, 1, 0, -1.4976006e-07, 0, -1.7130551, -5.5942364, 1.125, 3.0299034)
 
 [node name="bootlicker_spawnpoint" type="Node3D" parent="." unique_id=77520418 groups=["bootlicker_spawnpoint"]]
@@ -2279,6 +2279,7 @@ shape = SubResource("ConcavePolygonShape3D_t0v84")
 
 [node name="EvilIncSign" parent="NavigationRegion3D" unique_id=336354496 instance=ExtResource("5_2jlrf")]
 transform = Transform3D(4.025, 0, 0, 0, 4.025, 0, 0, 0, 4.025, 0.12209618, 0, 21.477087)
+visible = false
 
 [node name="DrawerSmall" parent="." unique_id=1231107694 instance=ExtResource("3_vggx3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.4, -0.001, 9.628)
