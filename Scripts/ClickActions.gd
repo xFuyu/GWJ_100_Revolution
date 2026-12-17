@@ -1,7 +1,8 @@
 @tool
 class_name ClickActions
 
-enum Action { NOTHING, PRINT_NAME, HIDE, DELETE, PRINT_PAPER, PICKUP, PUSH, PULL, TALK}
+enum Action { NOTHING, PRINT_NAME, HIDE, DELETE, PRINT_PAPER, PICKUP, PUSH, PULL, TALK, PRESS_KEYBOARD}
+
 
 static func run(action: Action, target: ClickableObject) -> void:
 	match action:
@@ -28,4 +29,5 @@ static func run(action: Action, target: ClickableObject) -> void:
 		Action.TALK:
 			if(target.get_parent().is_in_group("bootlicker")):
 				target.get_parent().talk()
-			
+		Action.PRESS_KEYBOARD:
+			pass

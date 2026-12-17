@@ -38,6 +38,7 @@ bootlicker="Group for Bootlicker NPCS"
 bootlicker_area=""
 bootlicker_area_collision_shape=""
 printer=""
+player_keyboard="The Players ingame Keyboard in his office"
 
 [gui]
 

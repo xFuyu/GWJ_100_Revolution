@@ -26,10 +26,7 @@ func _ready() -> void:
 		if object.is_in_group("printer"):
 			object.connect("paper_printed", paper_printed)
 			
-	set_new_objective.call_deferred("Print Paper") # Sonst machts probleme mit timing und so 
-	
-
-
+	set_new_objective.call_deferred("Print Paper") # Sonst machts probleme mit timing und so 	
 
 func add_objective_progress(amount: int):
 	current_objective.progress += amount
@@ -37,7 +34,6 @@ func add_objective_progress(amount: int):
 	hud.update_current_objective(current_objective)
 	if(current_objective.progress >= current_objective.progress_goal):
 		finish_objective(current_objective)
-	
 
 func set_new_objective(objective_name: String):
 	current_objective = all_objectives.get(objective_name)
