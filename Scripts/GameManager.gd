@@ -4,6 +4,8 @@ var current_day: int = 1
 var current_time: TimeClass = TimeClass.new()
 var productivity: int = 50
 
+signal action_performed(action: ClickActions.Action, target: ClickableObject)
+
 @onready var player:CharacterBody3D = preload("res://Scenes/player.tscn").instantiate()
 @onready var stage:Node3D = preload("res://Scenes/office.tscn").instantiate()
 @onready var camera:Camera3D = preload("res://Scenes/camera.tscn").instantiate()
@@ -21,7 +23,7 @@ func _ready() -> void:
 	add_child(bootlicker_manager)
 	add_child(objective_manager)
 	add_child(shift_timer)
-	camera.add_child(hud) # HUD als Kind der Kamera
+	camera.add_child(hud)
 	
 	
 	# Time Setup // Alle 5 Sekunden vergehen 15, heisst 20 sekunden fuer ne stunde und 150 Sekunden/ Tag

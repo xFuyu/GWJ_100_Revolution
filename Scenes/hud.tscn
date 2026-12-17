@@ -35,12 +35,25 @@ resize_font_to_fit = true
 [node name="TodoListContainer" type="VBoxContainer" parent="." unique_id=901659168]
 custom_minimum_size = Vector2(280.31, 500)
 layout_mode = 1
-offset_right = 229.0
-offset_bottom = 500.0
+offset_top = 17.0
+offset_right = 280.31
+offset_bottom = 517.0
 
-[node name="Label" type="Label" parent="TodoListContainer" unique_id=388783907]
+[node name="HBoxContainer" type="HBoxContainer" parent="TodoListContainer" unique_id=522812957]
 layout_mode = 2
+
+[node name="Label" type="Label" parent="TodoListContainer/HBoxContainer" unique_id=388783907]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Todo:"
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="TodoListContainer/HBoxContainer" unique_id=764637611]
+custom_minimum_size = Vector2(161.635, 35.16)
+layout_mode = 2
+size_flags_horizontal = 10
+value = 50.0
+show_percentage = false
 
 [node name="TodoElementContainer" type="VBoxContainer" parent="TodoListContainer" unique_id=525743339]
 custom_minimum_size = Vector2(162.535, 300)

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Objective" format=3 uid="uid://c2up63shqr2ns"]
+
+[ext_resource type="Script" uid="uid://74j6kh12n3gb" path="res://Scripts/Objective.gd" id="1_n2dje"]
+
+[resource]
+script = ExtResource("1_n2dje")
+title = "Talk to Coworkers"
+progress_goal = 5
+productivity = 5
+metadata/_custom_type_script = "uid://74j6kh12n3gb"

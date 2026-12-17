@@ -212,6 +212,7 @@ shadow_mesh = SubResource("ArrayMesh_mwjjj")
 
 [node name="ClickableObject" type="Node3D" parent="." unique_id=2119562454 node_paths=PackedStringArray("outline_targets")]
 script = ExtResource("1_afman")
+action_left = 9
 outline_targets = [NodePath("Cube")]
 metadata/_custom_type_script = "uid://bd03whfcq0ejc"
 

@@ -7,5 +7,5 @@ script = ExtResource("1_4couv")
 title = "Type Text"
 description = "Type a Text on your Computer"
 progress_goal = 10
-productivity = 2
+productivity = 15
 metadata/_custom_type_script = "uid://74j6kh12n3gb"

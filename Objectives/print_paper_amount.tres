@@ -7,5 +7,5 @@ script = ExtResource("1_v6ide")
 title = "Print Paper"
 description = "Print a certain amount of Paper"
 progress_goal = 10
-productivity = 2
+productivity = 10
 metadata/_custom_type_script = "uid://74j6kh12n3gb"

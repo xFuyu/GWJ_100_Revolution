@@ -1,7 +1,7 @@
 @tool
 class_name ClickActions
 
-enum Action { NOTHING, PRINT_NAME, HIDE, DELETE, PRINT_PAPER, PICKUP, PUSH, PULL, TALK, PRESS_KEYBOARD}
+enum Action { NOTHING, PRINT_NAME, HIDE, DELETE, PRINT_PAPER, PICKUP, PUSH, PULL, TALK, PRESS_KEYBOARD, MAKE_COFFEE}
 
 
 static func run(action: Action, target: ClickableObject) -> void:
@@ -14,6 +14,7 @@ static func run(action: Action, target: ClickableObject) -> void:
 			target.queue_free()
 		Action.PRINT_PAPER:
 			target.get_parent().print_paper()
+			GameManager.action_performed.emit(action, target)
 		Action.PICKUP:
 			target.queue_free()
 		Action.PUSH:
@@ -29,5 +30,8 @@ static func run(action: Action, target: ClickableObject) -> void:
 		Action.TALK:
 			if(target.get_parent().is_in_group("bootlicker")):
 				target.get_parent().talk()
+			GameManager.action_performed.emit(action, target)
 		Action.PRESS_KEYBOARD:
-			pass
+			GameManager.action_performed.emit(action, target)
+		Action.MAKE_COFFEE:
+			GameManager.action_performed.emit(action, target)

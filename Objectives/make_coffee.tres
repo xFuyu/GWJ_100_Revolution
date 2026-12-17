@@ -4,4 +4,7 @@
 
 [resource]
 script = ExtResource("1_mx78j")
+title = "Make Coffee"
+progress_goal = 1
+productivity = 10
 metadata/_custom_type_script = "uid://74j6kh12n3gb"
