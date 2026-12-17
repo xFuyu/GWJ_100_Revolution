@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Objective" format=3 uid="uid://ypyurnlaveem"]
+
+[ext_resource type="Script" uid="uid://74j6kh12n3gb" path="res://Scripts/Objective.gd" id="1_mx78j"]
+
+[resource]
+script = ExtResource("1_mx78j")
+metadata/_custom_type_script = "uid://74j6kh12n3gb"

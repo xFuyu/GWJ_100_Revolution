@@ -8,7 +8,12 @@ class_name Bootlicker
 
 var game_manager = GameManager
 
-var stress:float = randf_range(0, 10)
+var stress:float = 0
+var hunger:float = 0
+var thirst:float = 0
+var toilet_pressure: float = 0
+
+
 var stressability: float = randf_range(1, 3) # Multiplyer for all Stress gain
 @export var is_in_smoking_area: bool = false
 
