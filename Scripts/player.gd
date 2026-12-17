@@ -24,3 +24,8 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+	for i in get_slide_collision_count():
+		var c := get_slide_collision(i)
+		var body := c.get_collider()
+		if body is RigidBody3D:
+			body.apply_central_impulse(-c.get_normal() * 0.5)

@@ -15,10 +15,15 @@ run/main_scene="uid://b4tq6fvbx7n01"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameManager="*uid://ysf8rgcf3d6y"
+
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+mouse_cursor/custom_image="uid://cn17xcb022ilc"
 
 [filesystem]
 
@@ -27,6 +32,13 @@ import/blender/enabled=false
 [global_group]
 
 hideable_wall=""
+bootlicker_spawnpoint="Group of Spawnpoints for Bootlickers"
+bootlicker_poi="Points of Interest for Bootlickers"
+bootlicker="Group for Bootlicker NPCS"
+bootlicker_area=""
+bootlicker_area_collision_shape=""
+printer=""
+player_keyboard="The Players ingame Keyboard in his office"
 
 [gui]
 
@@ -262,6 +274,28 @@ click_left={
 "global_position": Vector2(565, 125),
 "factor": 1.0,
 "button_index": 1,
+"canceled": false,
+"pressed": true,
+"double_click": false,
+"script": null
+)]
+}
+click_right={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"button_mask": 2,
+"position": Vector2(633, 45),
+"global_position": Vector2(649, 129),
+"factor": 1.0,
+"button_index": 2,
 "canceled": false,
 "pressed": true,
 "double_click": false,
