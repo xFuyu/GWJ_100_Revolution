@@ -49,6 +49,8 @@ mass = 0.2
 script = ExtResource("1_5lfdw")
 action_left = 6
 action_right = 7
+push_force = 1.2
+pull_force = 1.2
 metadata/_custom_type_script = "uid://bd03whfcq0ejc"
 
 [node name="Paper" type="MeshInstance3D" parent="Paper Sheet" unique_id=1743742865]

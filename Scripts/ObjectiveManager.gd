@@ -5,15 +5,13 @@ var all_objectives: Dictionary[String, Objective]
 var objective_pool: Array[Objective] = []
 @onready var current_objective: Objective
 
-@export var max_productivity: float = 100.0
-@export var personal_productivity: float = 50.0
-@export var drain_amount: float = 5.0 # Verlust pro 5 Sekunden (pro Sekunde also 1/5 davon)
-@export var drain_interval: float = 1.0
+var max_productivity: float = 100.0
+var personal_productivity: float = 50.0
 
-var drain_timer: Timer
+var productivity_reduction_timer: Timer = Timer.new()
 
 var game_manager = GameManager
-@onready var hud: Hud = GameManager.hud # <-- Geändert (@onready hinzugefügt)
+@onready var hud: Hud = GameManager.hud
 
 
 func _init() -> void:
@@ -30,20 +28,16 @@ func _ready() -> void:
 	set_new_objective.call_deferred(pick_objective())
 	update_productivity_bar.call_deferred()
 
-	drain_timer = Timer.new()
-	drain_timer.wait_time = drain_interval
-	drain_timer.one_shot = false
-	drain_timer.autostart = true
-	drain_timer.timeout.connect(_on_drain_timer_timeout)
-	add_child(drain_timer)
-
-
-func _on_drain_timer_timeout() -> void:
-	var step_drain: float = drain_amount / 5.0
-	personal_productivity = clampf(personal_productivity - step_drain, 0.0, max_productivity)
-	update_productivity_bar()
-	print("Productivity dropped to " + str(snappedf(personal_productivity, 0.01)) + "/" + str(max_productivity))
-
+	add_child(productivity_reduction_timer)
+	productivity_reduction_timer.connect("timeout", productivity_tick)
+	
+	productivity_reduction_timer.start(1)
+	
+func productivity_tick():
+	if(personal_productivity > 1):
+		personal_productivity -= 1
+		update_productivity_bar()
+		print(str(personal_productivity))
 
 func update_productivity_bar() -> void:
 	if hud and hud.personal_productivity_bar:
@@ -82,7 +76,9 @@ func _on_action_performed(action: ClickActions.Action, _target: ClickableObject)
 		add_objective_progress(1)
 	if action == ClickActions.Action.TALK and current_objective.title == "Talk to Coworkers":
 		add_objective_progress(1)
-
+	if action == ClickActions.Action.CUBE_SHREDDED and current_objective.title == "Shred Archive Cubes":
+		add_objective_progress(1)
+	
 
 func add_objective_progress(amount: int):
 	current_objective.progress += amount
@@ -99,6 +95,7 @@ func set_new_objective(objective: Objective):
 	current_objective.progress = 0
 	hud.add_objective(current_objective)
 	hud.update_current_objective(current_objective)
+	hud.active_objective.enter_animation()
 
 
 func finish_objective(objective: Objective):

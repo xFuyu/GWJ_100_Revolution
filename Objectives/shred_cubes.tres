@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Objective" format=3 uid="uid://dklp1gxxjpes6"]
+
+[ext_resource type="Script" uid="uid://74j6kh12n3gb" path="res://Scripts/Objective.gd" id="1_aj3xl"]
+
+[resource]
+script = ExtResource("1_aj3xl")
+title = "Shred Archive Cubes"
+progress_goal = 4
+productivity = 20
+metadata/_custom_type_script = "uid://74j6kh12n3gb"

@@ -32,6 +32,18 @@ mouse_filter = 2
 text = "7:30"
 resize_font_to_fit = true
 
+[node name="Team Productivity Bar" type="ProgressBar" parent="CanvasLayer" unique_id=1993848657]
+custom_minimum_size = Vector2(318.63, 40.215)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -57.13
+offset_right = 57.13
+offset_bottom = 40.215
+grow_horizontal = 2
+max_value = 1000.0
+show_percentage = false
+
 [node name="TodoListContainer" type="VBoxContainer" parent="." unique_id=901659168]
 custom_minimum_size = Vector2(280.31, 500)
 layout_mode = 1
@@ -45,6 +57,9 @@ layout_mode = 2
 [node name="Label" type="Label" parent="TodoListContainer/HBoxContainer" unique_id=388783907]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
 text = "Todo:"
 horizontal_alignment = 1
 
