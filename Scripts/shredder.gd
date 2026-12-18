@@ -10,6 +10,18 @@ func _ready() -> void:
 	if(shred_area):
 		shred_area.connect("body_entered", body_entered)
 
+func _process(_delta: float) -> void:
+	if(shred_area == null):
+		return
+	if(not shred_area.get_overlapping_bodies().is_empty()):
+		for body in shred_area.get_overlapping_bodies():
+			if(not body.is_in_group("CubeA") and shred_area.is_in_group("ShredAreaA")):
+				if(body is RigidBody3D):
+					body.apply_impulse(Vector3(.1, 0, 0))
+			if(not body.is_in_group("CubeB") and shred_area.is_in_group("ShredAreaB")):
+				if(body is RigidBody3D):
+					body.apply_impulse(Vector3(.1, 0, 0))
+
 
 func body_entered(body: Node3D):
 	print("body entered")
@@ -17,11 +29,13 @@ func body_entered(body: Node3D):
 		shred_cube(body)
 	if(body.is_in_group("CubeB") and shred_area.is_in_group("ShredAreaB")):
 		shred_cube(body)
-		
-	if(body.is_in_group("CubeA") and shred_area.is_in_group("ShredAreaB")):
-		body.apply_impulse(Vector3(5, 0, 0))
-	if(body.is_in_group("CubeB") and shred_area.is_in_group("ShredAreaA")):
-		body.apply_impulse(Vector3(5, 0, 0))
+	if(not body.is_in_group("CubeA") and shred_area.is_in_group("ShredAreaA")):
+		if(body is RigidBody3D):
+			body.apply_impulse(Vector3(5, 0, 0))
+	if(not body.is_in_group("CubeB") and shred_area.is_in_group("ShredAreaB")):
+		if(body is RigidBody3D):
+			body.apply_impulse(Vector3(5, 0, 0))
+	
 
 		
 func shred_cube(cube: Node3D):
