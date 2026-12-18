@@ -28,7 +28,6 @@ environment = SubResource("Environment_kry3j")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=318920516]
 transform = Transform3D(0.577234, -0.59091854, 0.56357443, -0.08412087, 0.64346206, 0.7608419, -0.8122343, -0.48659217, 0.32171965, 0, 0, 0)
-light_energy = 0.368
 shadow_enabled = true
 directional_shadow_mode = 0
 

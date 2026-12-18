@@ -1,6 +1,8 @@
 extends Node3D
 
 var shred_area: Area3D
+@onready var particles: GPUParticles3D = $GPUParticles3D
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -9,6 +11,7 @@ func _ready() -> void:
 			shred_area = child
 	if(shred_area):
 		shred_area.connect("body_entered", body_entered)
+
 
 func _process(_delta: float) -> void:
 	if(shred_area == null):
@@ -43,3 +46,4 @@ func shred_cube(cube: Node3D):
 	GameManager.action_performed.emit(ClickActions.Action.CUBE_SHREDDED, self)
 	ClickActions.run(ClickActions.Action.CUBE_SHREDDED, ClickableObject.new())
 	cube.queue_free()
+	particles.restart()
