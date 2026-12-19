@@ -796,7 +796,7 @@ data = PackedVector3Array(-22, 0, 9, 22, 0, -9, 22, 0, 9, -22, 0, 9, -22, 0, -9,
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_md8fq"]
 resource_name = "Material.002"
-cull_mode = 2
+depth_draw_mode = 1
 albedo_color = Color(0.62745106, 0.57647073, 0.55686283, 1)
 roughness = 0.5
 

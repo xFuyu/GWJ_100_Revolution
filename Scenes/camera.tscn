@@ -15,6 +15,7 @@ script = ExtResource("1_375tr")
 
 [node name="WallOcclusionHandler" type="Node" parent="." unique_id=1021996144]
 script = ExtResource("2_mhsga")
+fade_delay = 0.5
 metadata/_custom_type_script = "uid://dl6efcii7jdxc"
 
 [node name="MouseInteractor" type="Node" parent="." unique_id=641612134]
