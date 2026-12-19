@@ -21,11 +21,13 @@ static func run(action: Action, target: ClickableObject) -> void:
 			if(target.get_parent().is_class("RigidBody3D")):
 				print("pushing: " + target.get_parent().name)
 				target.get_parent().apply_impulse(((target.global_position - GameManager.player.global_position - Vector3(0, -1, 0)).normalized()) * target.push_force)
+				GameManager.action_performed.emit(action, target)
 		Action.PULL:
 			#print("trying to pull")
 			if(target.get_parent().is_class("RigidBody3D")):
 				print("pulling: " + target.get_parent().name)
 				target.get_parent().apply_impulse(((target.global_position - GameManager.player.global_position - Vector3(0, -1, 0)).normalized()) * -target.pull_force)
+				GameManager.action_performed.emit(action, target)
 		Action.TALK:
 			if(target.get_parent().is_in_group("bootlicker")):
 				target.get_parent().talk()

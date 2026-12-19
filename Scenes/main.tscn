@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://b4tq6fvbx7n01"]
 
-[ext_resource type="Script" uid="uid://bd03whfcq0ejc" path="res://Scripts/ClickableObject.gd" id="2_bo1nx"]
-
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8gbba"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -11,15 +9,13 @@ sky_material = SubResource("ProceduralSkyMaterial_8gbba")
 
 [sub_resource type="Environment" id="Environment_kry3j"]
 background_mode = 1
-background_color = Color(0.70796657, 0.7079665, 0.7079665, 1)
-background_energy_multiplier = 0.49
+background_color = Color(0.8745098, 0.9647059, 0.9607843, 1)
+background_energy_multiplier = 0.7
 sky = SubResource("Sky_jjvhh")
 glow_enabled = true
-glow_bloom = 0.3
+glow_bloom = 0.35
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_c5w5y"]
-
-[sub_resource type="SphereMesh" id="SphereMesh_v7fih"]
 
 [node name="Main" type="Node3D" unique_id=437325405]
 
@@ -27,7 +23,7 @@ glow_bloom = 0.3
 environment = SubResource("Environment_kry3j")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=318920516]
-transform = Transform3D(0.577234, -0.59091854, 0.56357443, -0.08412087, 0.64346206, 0.7608419, -0.8122343, -0.48659217, 0.32171965, 0, 0, 0)
+transform = Transform3D(0.9207488, -0.28551722, 0.2658977, -0.071087055, 0.54734, 0.83388585, -0.38362518, -0.78670126, 0.48366606, 0, 0, 0)
 shadow_enabled = true
 directional_shadow_mode = 0
 
@@ -36,14 +32,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.965, 3, 3.175)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ball" unique_id=1873707795]
 shape = SubResource("SphereShape3D_c5w5y")
-
-[node name="ClickableObject" type="Node3D" parent="Ball" unique_id=1818904148]
-script = ExtResource("2_bo1nx")
-action_left = 6
-action_right = 7
-push_force = 5.0
-pull_force = 5.0
-metadata/_custom_type_script = "uid://bd03whfcq0ejc"
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Ball/ClickableObject" unique_id=1530792418]
-mesh = SubResource("SphereMesh_v7fih")

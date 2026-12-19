@@ -117,3 +117,8 @@ func complete_active_objective():
 func update_current_objective(obj: Objective):
 	if active_objective:
 		active_objective.text = obj.title + " " + str(obj.progress) + "/" + str(obj.progress_goal)
+
+
+func clear_objective_list():
+	for element in todo_element_container.get_children():
+		element.queue_free()

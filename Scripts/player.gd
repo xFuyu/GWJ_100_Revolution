@@ -5,6 +5,16 @@ const JUMP_VELOCITY = 4.5
 
 const OMNICLAMP := Vector3(3, 3, 3)
 
+var ISO_ANGLE:= deg_to_rad(45)
+
+var char_anim_player: AnimationPlayer
+
+func _ready() -> void:
+	for child in $char.get_children():
+		if child is AnimationPlayer:
+			char_anim_player = child
+
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
@@ -21,12 +31,29 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
+		var target_angle := atan2(-direction.x, -direction.z) + ISO_ANGLE
+		$char.rotation.y = lerp_angle($char.rotation.y, target_angle, 15 * delta)
+		
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
+
 	velocity.clamp(-OMNICLAMP, OMNICLAMP)
 	move_and_slide()
+	
+	
+	if(abs(velocity.x) > 0 or abs(velocity.z) > 0):
+		print("should be playing walking")
+		if(char_anim_player.current_animation == "Walk"):
+			print("good")
+		else:
+			char_anim_player.play("Walk")
+	else:
+		if(char_anim_player.current_animation == "Walk"):
+			char_anim_player.pause()
+	
+	
 	for i in get_slide_collision_count():
 		var c := get_slide_collision(i)
 		var body := c.get_collider()

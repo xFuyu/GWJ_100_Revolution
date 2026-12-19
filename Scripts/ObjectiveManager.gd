@@ -25,7 +25,8 @@ func _init() -> void:
 
 func _ready() -> void:
 	GameManager.action_performed.connect(_on_action_performed)
-	set_new_objective.call_deferred(pick_objective())
+	#set_new_objective.call_deferred(pick_objective())
+	set_new_objective(load("res://Art/Tutorial Objectives/push_objects.tres"))
 	update_productivity_bar.call_deferred()
 
 	add_child(productivity_reduction_timer)
@@ -67,6 +68,12 @@ func pick_objective() -> Objective:
 func _on_action_performed(action: ClickActions.Action, _target: ClickableObject) -> void:
 	if current_objective == null:
 		return
+		
+	#Tutorial:
+	if action == ClickActions.Action.PUSH and current_objective.description == "push_objective":
+		add_objective_progress(1)
+	if action == ClickActions.Action.PULL and current_objective.description == "pull_objective":
+		add_objective_progress(1)
 
 	if action == ClickActions.Action.PRINT_PAPER and current_objective.title == "Print Paper":
 		add_objective_progress(1)
@@ -103,4 +110,12 @@ func finish_objective(objective: Objective):
 	personal_productivity = clampf(personal_productivity + objective.productivity, 0.0, max_productivity)
 	update_productivity_bar()
 	hud.active_objective.complete_objective()
+	if(objective.description == "push_objective"):
+		set_new_objective(load("res://Art/Tutorial Objectives/pull_objects.tres"))
+		return
+	if(objective.description == "pull_objective"):
+		hud.clear_objective_list()
+		set_new_objective(pick_objective())
+		return
+	
 	set_new_objective(pick_objective())

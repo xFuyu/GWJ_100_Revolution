@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://b1f477vywlgvg"]
+
+[ext_resource type="PackedScene" uid="uid://ddahi8cdq3qlq" path="res://Scenes/office_new.tscn" id="1_wndqh"]
+[ext_resource type="PackedScene" uid="uid://cgs6g0vodemm8" path="res://Scenes/printer.tscn" id="2_62i8n"]
+[ext_resource type="PackedScene" uid="uid://cvwm3qrolktt0" path="res://Art/Models/smoking_area.glb" id="3_kvref"]
+[ext_resource type="PackedScene" uid="uid://bupisjhl8hfg2" path="res://Scenes/bootlicker_spawnpoint.tscn" id="4_uwjnp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_da2ta"]
+size = Vector3(5.078636, 2.7650757, 5.305725)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0w0jm"]
+size = Vector3(2.3981934, 2.7745361, 2.2363281)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j435v"]
+size = Vector3(4.834503, 2.293457, 4.7858276)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wsumi"]
+size = Vector3(5.989258, 2.6883545, 4.9711304)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_duh80"]
+size = Vector3(3.8543854, 2.6381836, 2.5642395)
+
+[node name="OfficeCombined" type="Node3D" unique_id=256541534]
+
+[node name="s" parent="." unique_id=1969971274 instance=ExtResource("1_wndqh")]
+
+[node name="Printer" parent="." unique_id=2132707628 instance=ExtResource("2_62i8n")]
+transform = Transform3D(-1.3849999, 0, -1.2108053e-07, 0, 1.3849999, 0, 1.2108053e-07, 0, -1.3849999, 0.057704926, 1.1949632, 10.510987)
+
+[node name="Printer Point" type="Node3D" parent="." unique_id=1658726082 groups=["printing_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6608124, 0.85, 12.396228)
+
+[node name="Printing Room Area3D" type="Area3D" parent="Printer Point" unique_id=295115235 groups=["bootlicker_area"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Printer Point/Printing Room Area3D" unique_id=1560749986 groups=["bootlicker_area_collision_shape"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14687824, 0.8825377, -0.24832153)
+shape = SubResource("BoxShape3D_da2ta")
+
+[node name="Fountain Point" type="Node3D" parent="." unique_id=1127588638 groups=["fountain_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.227499, 0.84999907, 7.7151394)
+
+[node name="Area3D" type="Area3D" parent="Fountain Point" unique_id=4462435]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fountain Point/Area3D" unique_id=1049430869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88726807, 0)
+shape = SubResource("BoxShape3D_0w0jm")
+
+[node name="Smoking Point" type="Node3D" parent="." unique_id=2054695859 groups=["smoking_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.168109, 0.85, 17.39155)
+
+[node name="Smoking Area3D" type="Area3D" parent="Smoking Point" unique_id=759961441 groups=["bootlicker_area"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.59, -0.85, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Smoking Point/Smoking Area3D" unique_id=117011561 groups=["bootlicker_area_collision_shape"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3980865, 0.6467285, 0.42092896)
+shape = SubResource("BoxShape3D_j435v")
+debug_color = Color(1, 0.043137256, 0.67058825, 1)
+
+[node name="smoking_area" parent="Smoking Point/Smoking Area3D" unique_id=1207893125 instance=ExtResource("3_kvref")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4338274, 0.008460283, 0.44211006)
+
+[node name="bootlicker_spawnpoint" parent="." unique_id=1699775355 instance=ExtResource("4_uwjnp")]
+transform = Transform3D(-0.9359077, 0, 0.35224515, 0, 1, 0, -0.35224515, 0, -0.9359077, 2.0514822, 0, 1.3743095)
+
+[node name="bootlicker_spawnpoint2" parent="." unique_id=460215924 instance=ExtResource("4_uwjnp")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.0007668, 9.536743e-07, 9.252902)
+
+[node name="bootlicker_spawnpoint3" parent="." unique_id=2124816516 instance=ExtResource("4_uwjnp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0197587, 9.536743e-07, 12.175096)
+
+[node name="bootlicker_spawnpoint4" parent="." unique_id=949894855 instance=ExtResource("4_uwjnp")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.2511225, 9.536743e-07, -10.309544)
+
+[node name="bootlicker_spawnpoint5" parent="." unique_id=2062576549 instance=ExtResource("4_uwjnp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.57618904, 9.536743e-07, -10.446829)
+
+[node name="Kitchen Point" type="Node3D" parent="." unique_id=1199115377 groups=["kitchen_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.217421, 0.850001, 3.1989472)
+
+[node name="Area3D" type="Area3D" parent="Kitchen Point" unique_id=1721389537]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Kitchen Point/Area3D" unique_id=1823541142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20532227, 0.84417725, 0.62075806)
+shape = SubResource("BoxShape3D_wsumi")
+
+[node name="Toilet Point" type="Node3D" parent="." unique_id=1464924311 groups=["toilet_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.650545, 0.850001, 4.8757896)
+
+[node name="Area3D" type="Area3D" parent="Toilet Point" unique_id=778765255]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Toilet Point/Area3D" unique_id=377101644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27844906, 0.8190918, -0.011937141)
+shape = SubResource("BoxShape3D_duh80")

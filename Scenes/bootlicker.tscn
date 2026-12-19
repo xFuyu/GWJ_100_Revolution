@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dwex60dkasa66" path="res://Scripts/bootlicker.gd" id="1_gd1vr"]
 [ext_resource type="Script" uid="uid://bd03whfcq0ejc" path="res://Scripts/ClickableObject.gd" id="2_qqony"]
 [ext_resource type="Texture2D" uid="uid://dfxm4nqpw68fo" path="res://Art/Sprites/anger.png" id="3_242vy"]
+[ext_resource type="PackedScene" uid="uid://c5cujqmln0aj4" path="res://Scenes/bootlicker_model.tscn" id="3_ymmea"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xo7e"]
 albedo_color = Color(0.93333334, 0.6313726, 0.3764706, 1)
@@ -50,6 +51,7 @@ size = Vector2(0.3, 0.3)
 
 [node name="Bootlicker" type="CharacterBody3D" unique_id=732772713 groups=["bootlicker"]]
 script = ExtResource("1_gd1vr")
+movement_speed = 3.0
 metadata/_custom_type_script = "uid://dwex60dkasa66"
 
 [node name="Bootlicker Target" type="Node3D" parent="." unique_id=1748113914 node_paths=PackedStringArray("outline_targets")]
@@ -61,14 +63,19 @@ pull_force = 0.0
 metadata/_custom_type_script = "uid://bd03whfcq0ejc"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Bootlicker Target" unique_id=182337725]
+visible = false
 layers = 2
 mesh = SubResource("CylinderMesh_cumm5")
+
+[node name="char" parent="Bootlicker Target" unique_id=248366609 instance=ExtResource("3_ymmea")]
+transform = Transform3D(-1.3987644e-08, 0, 0.32, 0, 0.32, 0, -0.32, 0, -1.3987644e-08, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=630764722]
 shape = SubResource("CylinderShape3D_2jlrf")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=437228162]
 avoidance_enabled = true
+radius = 0.6
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1011659157]
 light_color = Color(0.9842146, 1.92523e-06, 0.5551902, 1)

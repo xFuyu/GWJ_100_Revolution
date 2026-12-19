@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Objective" format=3 uid="uid://cg86rv6fgfciv"]
+
+[ext_resource type="Script" uid="uid://74j6kh12n3gb" path="res://Scripts/Objective.gd" id="1_sn8pb"]
+
+[resource]
+script = ExtResource("1_sn8pb")
+title = "[b]Pull[/b] Objects with [b]Right[/b] Click"
+description = "pull_objective"
+progress_goal = 4
+metadata/_custom_type_script = "uid://74j6kh12n3gb"

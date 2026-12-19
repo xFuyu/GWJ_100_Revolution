@@ -30,6 +30,8 @@ var stressability: float = randf_range(1.0, 3.0) # Multiplier für allen Stress-
 enum STATE {IDLE, PRINTING, SMOKING, WORKING, TOILET, KITCHEN, FOUNTAIN}
 @export var current_state: STATE = STATE.IDLE
 
+var char_anim_player: AnimationPlayer
+
 var spawn_point: Node3D
 var working_area: Area3D
 var smoking_point: Vector3 = Vector3(8.735, 0.85, 26.181)
@@ -57,6 +59,11 @@ func _ready() -> void:
 	
 	navigation_agent.velocity_computed.connect(Callable(_on_velocity_computed))
 	add_child(look_at_target)
+	
+	for child in $"Bootlicker Target/char".get_children():
+		if child is AnimationPlayer:
+			char_anim_player = child
+
 
 
 func _bootlicker_enter_own_area():
@@ -87,6 +94,17 @@ func _physics_process(_delta: float) -> void:
 		navigation_agent.set_velocity(new_velocity)
 	else:
 		_on_velocity_computed(new_velocity)
+	
+	
+	if(abs(velocity.x) > 0 or abs(velocity.z) > 0):
+		print("should be playing walking")
+		if(char_anim_player.current_animation == "Walk"):
+			print("good")
+		else:
+			char_anim_player.play("Walk")
+	else:
+		if(char_anim_player.current_animation == "Walk"):
+			char_anim_player.pause()
 
 
 func _process(_delta: float) -> void:
