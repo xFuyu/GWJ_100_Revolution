@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bggj1jfmpo722"]
+
+[ext_resource type="PackedScene" uid="uid://d2he0odtive18" path="res://Art/Models/car.glb" id="1_wqo35"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_go66d"]
+size = Vector3(4.8273, 3.189754, 2.430439)
+
+[node name="car" unique_id=1442136216 instance=ExtResource("1_wqo35")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube" parent_id_path=PackedInt32Array(1502302524) index="0" unique_id=685240343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2468803, 0.844877, -0.012808681)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/StaticBody3D" index="0" unique_id=1911160111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1665504, 0, 0)
+shape = SubResource("BoxShape3D_go66d")
