@@ -2,7 +2,7 @@ extends Node3D
 
 var shred_area: Area3D
 @onready var particles: GPUParticles3D = $GPUParticles3D
-
+@onready var sound: AudioStreamPlayer3D = $AudioStreamPlayer3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -47,3 +47,4 @@ func shred_cube(cube: Node3D):
 	ClickActions.run(ClickActions.Action.CUBE_SHREDDED, ClickableObject.new())
 	cube.queue_free()
 	particles.restart()
+	sound.play()

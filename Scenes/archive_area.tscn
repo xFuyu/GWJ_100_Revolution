@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://doddfdrak6uhh"]
+
+[ext_resource type="PackedScene" uid="uid://i5fem2x4mh6b" path="res://Scenes/ArchiveShredding/ArchiveOmat.tscn" id="1_i73ss"]
+[ext_resource type="PackedScene" uid="uid://l82xmhc8v6kr" path="res://Scenes/ArchiveShredding/ShredderA.tscn" id="2_2vtym"]
+[ext_resource type="PackedScene" uid="uid://cvg3m4mq8ft84" path="res://Scenes/ArchiveShredding/ShredderB.tscn" id="3_1lgum"]
+[ext_resource type="PackedScene" uid="uid://umc6gkhxvvq3" path="res://Scenes/ArchiveShredding/ShredderText.tscn" id="4_rc8pa"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4luf0"]
+albedo_color = Color(0.95686275, 0.7058824, 0.105882354, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0b3gu"]
+material = SubResource("StandardMaterial3D_4luf0")
+size = Vector2(4.685, 8.445)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uabqq"]
+albedo_color = Color(0.3529412, 0.3254902, 0.3254902, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6cuab"]
+material = SubResource("StandardMaterial3D_uabqq")
+size = Vector2(4.585, 8.345)
+
+[node name="Archive Area" type="Node3D" unique_id=1654082784]
+
+[node name="ArchiveOmat" parent="." unique_id=893433933 instance=ExtResource("1_i73ss")]
+transform = Transform3D(-3.2127872e-08, 0, 0.735, 0, 0.735, 0, -0.735, 0, -3.2127872e-08, -1.110218, -0.0009994507, 2.1693094)
+
+[node name="ShredderA" parent="." unique_id=402611428 instance=ExtResource("2_2vtym")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.1097431, -0.039146423, 0.34968638)
+
+[node name="ShredderB" parent="." unique_id=292070911 instance=ExtResource("3_1lgum")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.1097431, -0.04014642, -1.5585743)
+
+[node name="ShredderText" parent="." unique_id=1546272192 instance=ExtResource("4_rc8pa")]
+transform = Transform3D(-3.5187668e-08, 0, 0.805, 0, 0.805, 0, -0.805, 0, -3.5187668e-08, -0.13788414, 2.6153567, -0.6075853)
+
+[node name="ShredderAreaFloor" type="MeshInstance3D" parent="." unique_id=1649849017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030256271, 0, -0.18782711)
+mesh = SubResource("PlaneMesh_0b3gu")
+
+[node name="ShredderAreaFloor2" type="MeshInstance3D" parent="." unique_id=467896411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030256271, 0.001, -0.18782711)
+mesh = SubResource("PlaneMesh_6cuab")

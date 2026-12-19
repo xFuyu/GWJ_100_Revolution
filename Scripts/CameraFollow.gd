@@ -1,4 +1,5 @@
 extends Camera3D
+class_name PlayerCamera
 
 @export var player_target_offset: Vector3 = Vector3.ZERO
 @export var camera_offset: Vector3 = Vector3(12, 12, 12)

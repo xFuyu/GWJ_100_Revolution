@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c6c6j5l3oxrms" path="res://Scripts/archive_omat.gd" id="1_0m448"]
 [ext_resource type="Script" uid="uid://bd03whfcq0ejc" path="res://Scripts/ClickableObject.gd" id="1_76f3k"]
+[ext_resource type="AudioStream" uid="uid://caus0lpbaoper" path="res://Art/Sounds/mechanical_button.wav" id="3_1ljhy"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a1lpu"]
 resource_name = "Material.001"
@@ -265,6 +266,10 @@ mesh = SubResource("ArrayMesh_5vir1")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ArchiveOmatButton/Cylinder" unique_id=1262949681]
 libraries/ = SubResource("AnimationLibrary_27s7e")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="ArchiveOmatButton/Cylinder" unique_id=1411916960]
+stream = ExtResource("3_1ljhy")
+volume_db = -22.141
 
 [node name="Cube_001" type="MeshInstance3D" parent="." unique_id=1621907014]
 mesh = SubResource("ArrayMesh_hta3m")

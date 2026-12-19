@@ -4,6 +4,8 @@ extends Node
 const RAY_LENGTH: float = 1000.0
 
 @export var outline_material: Material
+@export var out_of_range_outline_material: Material
+@export var interaction_range: float = 4.0
 
 var game_manager = GameManager
 
@@ -14,6 +16,7 @@ var camera: Camera3D
 var player: CharacterBody3D
 var wall_occlusion: WallOcclusionHandler
 var hovered: ClickableObject = null
+var hovered_in_range: bool = false
 
 var exclude_list: Array[RID]
 
@@ -33,7 +36,7 @@ func _physics_process(_delta: float) -> void:
 		
 	update_hover()
 
-func handle_click(mouse_button_index: int) -> void:
+func get_mouse_raycast() -> Dictionary:
 	var mouse: Vector2 = camera.get_viewport().get_mouse_position()
 	var from: Vector3 = camera.project_ray_origin(mouse)
 	var to: Vector3 = from + camera.project_ray_normal(mouse) * RAY_LENGTH
@@ -45,39 +48,47 @@ func handle_click(mouse_button_index: int) -> void:
 		exclude.append(result.rid)
 		result = RaycastHelper.cast(camera.get_world_3d(), from, to, exclude)
 
-	if result:
-		var target := find_clickable(result.collider)
-		if target:
-			target.click(mouse_button_index)
+	return result
 
-func update_hover() -> void:
-	var target: ClickableObject = get_hovered_clickable()
-	if target == hovered:
+func is_in_range(hit_position: Vector3) -> bool:
+	return player.global_position.distance_to(hit_position) <= interaction_range
+
+func handle_click(mouse_button_index: int) -> void:
+	var result: Dictionary = get_mouse_raycast()
+	if not result or not is_in_range(result.position):
 		return
 
-	if is_instance_valid(hovered):
+	var target := find_clickable(result.collider)
+	if target:
+		target.click(mouse_button_index)
+
+func update_hover() -> void:
+	if hovered != null and not is_instance_valid(hovered):
+		hovered = null
+		hovered_in_range = false
+		Input.set_custom_mouse_cursor(cursor_normal)
+
+	var result: Dictionary = get_mouse_raycast()
+	var target: ClickableObject = find_clickable(result.collider) if result else null
+	var in_range: bool = is_in_range(result.position) if target else false
+
+	if target == hovered and in_range == hovered_in_range:
+		return
+
+	if hovered and hovered != target:
 		set_outline(hovered, null)
 		Input.set_custom_mouse_cursor(cursor_normal)
 
-
 	hovered = target
+	hovered_in_range = in_range
 
-	if is_instance_valid(hovered):
-		set_outline(hovered, outline_material)
-		Input.set_custom_mouse_cursor(cursor_hand)
+	if hovered:
+		var mat: Material = outline_material if hovered_in_range else out_of_range_outline_material
+		set_outline(hovered, mat)
+		Input.set_custom_mouse_cursor(cursor_hand if hovered_in_range else cursor_normal)
 
 func get_hovered_clickable() -> ClickableObject:
-	var mouse: Vector2 = camera.get_viewport().get_mouse_position()
-	var from: Vector3 = camera.project_ray_origin(mouse)
-	var to: Vector3 = from + camera.project_ray_normal(mouse) * RAY_LENGTH
-	var exclude: Array[RID] = [player.get_rid()]
-	exclude.append_array(exclude_list)
-	var result: Dictionary = RaycastHelper.cast(camera.get_world_3d(), from, to, exclude)
-
-	while result and wall_occlusion and wall_occlusion.is_collider_hidden(result.collider):
-		exclude.append(result.rid)
-		result = RaycastHelper.cast(camera.get_world_3d(), from, to, exclude)
-
+	var result: Dictionary = get_mouse_raycast()
 	if result:
 		return find_clickable(result.collider)
 	return null

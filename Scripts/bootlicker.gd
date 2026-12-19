@@ -2,25 +2,36 @@ extends CharacterBody3D
 class_name Bootlicker
 
 @export var movement_speed: float = 4.0
-@export var bootlicker_name: String
-@export var job_title: String
+@export var bootlicker_name: String = "Bootlicker John"
+@export var job_title: String = "Worker"
 @onready var navigation_agent: NavigationAgent3D = get_node("NavigationAgent3D")
 
 var game_manager = GameManager
+var bootlicker_manager = GameManager.bootlicker_manager
 
-var stress: float = 0.0
-var hunger: float = 0.0
-var thirst: float = 0.0
-var toilet_pressure: float = 0.0
+@export var need_gain_lower: float = 0.5
+@export var need_gain_upper: float = 3.0
+
+# Needs and Counters
+var stress: float = randf_range(0,  30)
+var hunger: float = randf_range(5,  10)
+var thirst: float = randf_range(0,  10)
+var toilet_pressure: float = randf_range(0,  90)
+
+# Timers that increase these needs
+var stress_timer: Timer = Timer.new()
+var hunger_timer: Timer = Timer.new()
+var thirst_timer: Timer = Timer.new()
+var toilet_pressure_timer: Timer = Timer.new()
 
 var stressability: float = randf_range(1.0, 3.0) # Multiplier für allen Stress-Gain
 @export var is_in_smoking_area: bool = false
-@export var office_arrival_radius: float = 1.5
 
-enum STATE {IDLE, PRINTING, SMOKING, WORKING, TOILET, KITCHEN}
+enum STATE {IDLE, PRINTING, SMOKING, WORKING, TOILET, KITCHEN, FOUNTAIN}
 @export var current_state: STATE = STATE.IDLE
 
 var spawn_point: Node3D
+var working_area: Area3D
 var smoking_point: Vector3 = Vector3(8.735, 0.85, 26.181)
 var printing_point: Vector3 = Vector3(-4.366, 0.85, 2.594)
 
@@ -28,22 +39,32 @@ var printing_point: Vector3 = Vector3(-4.366, 0.85, 2.594)
 @onready var look_at_target: Node3D = Node3D.new()
 var _action_timer: Timer
 
-
 func _ready() -> void:
+	add_child(stress_timer)
+	add_child(hunger_timer)
+	add_child(thirst_timer)
+	add_child(toilet_pressure_timer)
+	
+	stress_timer.timeout.connect(func(): stress += randf_range(need_gain_lower, need_gain_upper))
+	hunger_timer.timeout.connect(func(): hunger += randf_range(need_gain_lower, need_gain_upper))
+	thirst_timer.timeout.connect(func(): thirst += randf_range(need_gain_lower, need_gain_upper))
+	toilet_pressure_timer.timeout.connect(func(): toilet_pressure += randf_range(need_gain_lower, need_gain_upper))
+	
+	stress_timer.start(1)
+	hunger_timer.start(1)
+	thirst_timer.start(1)
+	toilet_pressure_timer.start(1)
+	
 	navigation_agent.velocity_computed.connect(Callable(_on_velocity_computed))
 	add_child(look_at_target)
 
 
+func _bootlicker_enter_own_area():
+	print("A bootlicker has entered his own area")
+
+
 func set_movement_target(movement_target: Vector3) -> void:
 	navigation_agent.set_target_position(movement_target)
-
-
-func is_in_office() -> bool:
-	if spawn_point == null:
-		return false
-	var flat_self := Vector2(global_position.x, global_position.z)
-	var flat_spawn := Vector2(spawn_point.global_position.x, spawn_point.global_position.z)
-	return flat_self.distance_to(flat_spawn) <= office_arrival_radius
 
 
 func _physics_process(_delta: float) -> void:
@@ -69,8 +90,14 @@ func _physics_process(_delta: float) -> void:
 
 
 func _process(_delta: float) -> void:
-	if stress >= 100.0:
-		set_state(STATE.SMOKING)
+	if stress >= 100.0 and (current_state == STATE.IDLE or current_state == STATE.WORKING):
+		set_state(STATE.SMOKING) # Start Navigation to the Smoking area
+	if hunger >= 100.0 and (current_state == STATE.IDLE or current_state == STATE.WORKING):
+		set_state(STATE.KITCHEN) # Start Navigation to the Kitchen
+	if thirst >= 100.0 and (current_state == STATE.IDLE or current_state == STATE.WORKING):
+		set_state(STATE.FOUNTAIN) # Start Navigation to the Water Fountain
+	if toilet_pressure >= 100.0 and (current_state == STATE.IDLE or current_state == STATE.WORKING):
+		set_state(STATE.TOILET) # Start Navigation to the Toilet
 
 
 func _on_velocity_computed(safe_velocity: Vector3) -> void:
@@ -87,6 +114,7 @@ func set_state(target_state: STATE) -> void:
 	if target_state == current_state:
 		return
 
+
 	var previous_state: STATE = current_state
 	if finish_state(current_state):
 		current_state = target_state
@@ -96,12 +124,21 @@ func set_state(target_state: STATE) -> void:
 func _on_state_change(_previous_state: STATE) -> void:
 	match current_state:
 		STATE.SMOKING:
-			set_movement_target(smoking_point)
-		STATE.IDLE, STATE.WORKING:
+			set_movement_target(bootlicker_manager.smoking_point)
+		STATE.IDLE:
 			if spawn_point:
 				set_movement_target(spawn_point.global_position)
 		STATE.PRINTING:
-			set_movement_target(printing_point)
+			set_movement_target(bootlicker_manager.printing_point)
+		STATE.WORKING:
+			if spawn_point:
+				set_movement_target(spawn_point.global_position)
+		STATE.TOILET:
+			set_movement_target(bootlicker_manager.toilet_point)
+		STATE.KITCHEN:
+			set_movement_target(bootlicker_manager.kitchen_point)
+		STATE.FOUNTAIN:
+			set_movement_target(bootlicker_manager.fountain_point)
 
 
 func finish_state(state: STATE) -> bool:
@@ -109,7 +146,6 @@ func finish_state(state: STATE) -> bool:
 	if state == STATE.SMOKING:
 		print("Zigarette ausdruecken")
 	return true
-
 
 func increase_stress(amount: float) -> void:
 	stress = clampf(stress + amount * stressability, 0.0, 100.0)
@@ -120,20 +156,41 @@ func talk() -> void:
 	$CPUParticles3D.restart(false)
 	print("Talking to: " + bootlicker_name + " current stress: " + str(stress))
 
-
+# These are the Functions that are called when the Bootlicker enters the designated Area
 func start_smoking() -> void:
 	_start_action_timer(10.0, func():
 		stress = 0.0
+		print("Fertig mit rauchne")
 		set_state(STATE.WORKING)
 	)
-
 
 func start_printing() -> void:
 	_start_action_timer(10.0, func():
 		increase_stress(10.0)
+		print("Fertig mit druckne")
 		set_state(STATE.WORKING)
 	)
 
+func start_eating() -> void:
+	_start_action_timer(10.0, func():
+		hunger = 0
+		print("Fertig mit essen")
+		set_state(STATE.WORKING)
+	)
+
+func start_toilet_process() -> void:
+	_start_action_timer(10.0, func():
+		toilet_pressure = 0
+		print("Fertig mit Toilette")
+		set_state(STATE.WORKING)
+	)
+
+func start_drinking() -> void:
+	_start_action_timer(10.0, func():
+		thirst = 0
+		print("Fertig mit trinken")
+		set_state(STATE.WORKING)
+	)
 
 func _start_action_timer(duration: float, on_finish: Callable) -> void:
 	if _action_timer != null:
@@ -147,10 +204,9 @@ func _start_action_timer(duration: float, on_finish: Callable) -> void:
 	)
 	_action_timer.start(duration)
 
-
 func _clear_action_timer() -> void:
 	if _action_timer != null:
-		var t := _action_timer
+		var timer : Timer = _action_timer
 		_action_timer = null
-		t.stop()
-		t.queue_free()
+		timer.stop()
+		timer.queue_free()

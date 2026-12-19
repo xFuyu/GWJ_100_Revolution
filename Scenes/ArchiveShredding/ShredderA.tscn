@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c7c1q3j4sreum" path="res://Scripts/shredder.gd" id="1_ssi4b"]
 [ext_resource type="PackedScene" uid="uid://dtj8psvwij8hp" path="res://Scenes/shredder_bladesA.tscn" id="2_u3tsu"]
+[ext_resource type="AudioStream" uid="uid://ds041mv8mb8j7" path="res://Art/Sounds/shredder_sound.wav" id="3_6tvx4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6qoyu"]
 resource_name = "Material.005"
@@ -184,3 +185,7 @@ explosiveness = 0.15
 collision_base_size = 0.1
 process_material = SubResource("ParticleProcessMaterial_u3tsu")
 draw_pass_1 = SubResource("QuadMesh_6tvx4")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=834622413]
+stream = ExtResource("3_6tvx4")
+volume_db = -25.499

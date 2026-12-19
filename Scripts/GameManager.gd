@@ -12,7 +12,7 @@ var team_productivity: float = 0.0
 
 @onready var player: CharacterBody3D = preload("res://Scenes/player.tscn").instantiate()
 @onready var stage: Node3D = preload("res://Scenes/office.tscn").instantiate()
-@onready var camera: Camera3D = preload("res://Scenes/camera.tscn").instantiate()
+@onready var camera: PlayerCamera = preload("res://Scenes/camera.tscn").instantiate()
 @onready var hud: Hud = preload("res://Scenes/hud.tscn").instantiate()
 @onready var bootlicker_manager: BootlickerManager = BootlickerManager.new()
 @onready var objective_manager: ObjectiveManager = ObjectiveManager.new()
