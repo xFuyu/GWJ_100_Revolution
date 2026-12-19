@@ -11,6 +11,7 @@ func _ready() -> void:
 
 func button_pressed():
 	$ArchiveOmatButton/Cylinder/AnimationPlayer.play("button_push")
+	$ArchiveOmatButton/Cylinder/AudioStreamPlayer3D.play()
 	spawn_cube()
 
 

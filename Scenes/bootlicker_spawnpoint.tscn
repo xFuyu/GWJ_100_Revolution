@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bupisjhl8hfg2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pura2"]
+size = Vector3(3, 3, 3)
+
+[node name="bootlicker_spawnpoint" type="Node3D" unique_id=1699775355 groups=["bootlicker_spawnpoint"]]
+
+[node name="Area3D" type="Area3D" parent="." unique_id=121890168]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1626516924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41119385, 0)
+shape = SubResource("BoxShape3D_pura2")
