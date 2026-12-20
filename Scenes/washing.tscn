@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://vyrdha1nw3k1"]
+
+[ext_resource type="PackedScene" uid="uid://cd3wuiv3gixht" path="res://Art/Models/washing.glb" id="1_qa2qb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jqg3n"]
+size = Vector3(2, 2, 2)
+
+[node name="washing" unique_id=476771818 instance=ExtResource("1_qa2qb")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube" parent_id_path=PackedInt32Array(684444416) index="0" unique_id=2141694618]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/StaticBody3D" index="0" unique_id=1141145525]
+shape = SubResource("BoxShape3D_jqg3n")
