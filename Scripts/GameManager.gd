@@ -27,6 +27,7 @@ func _ready() -> void:
 
 	start_game()
 
+
 func start_game():
 	for child in get_children():
 		child.queue_free()
@@ -37,7 +38,7 @@ func start_game():
 	# Time Setup // Alle 5 Sekunden vergehen 15, heisst 20 sekunden fuer ne stunde und 150 Sekunden/ Tag
 	# das heisst bei 7 tagen sinds mindestens 18 Minuten. In der Zeit laufen aber auch manche unskippable events wie
 	# Chef Dialog
-	current_time.set_time(7, 30)
+	current_time.set_time(8, 0)
 
 	# Add as Children (HUD vor den Managern, damit Zeit und UI direkt bereit sind)
 	add_child(player)

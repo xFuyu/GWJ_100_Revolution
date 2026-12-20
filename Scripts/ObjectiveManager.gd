@@ -122,6 +122,7 @@ func set_new_objective(objective: Objective):
 func finish_objective(objective: Objective):
 	print("Finished objective: " + objective.title + " Gained " + str(objective.productivity) + " personal Productivity")
 	personal_productivity = clampf(personal_productivity + objective.productivity, 0.0, max_productivity)
+	GameManager.add_team_productivity(objective.productivity * 0.2)
 	update_productivity_bar()
 	hud.active_objective.complete_objective()
 	if(objective.description == "push_objective"):

@@ -81,6 +81,9 @@ func _on_personal_bar_value_changed(_value: float) -> void:
 
 func _on_team_bar_value_changed(_value: float) -> void:
 	_update_bar_color(team_productivity_bar, _team_bar_style, true)
+	
+	if GameManager.team_productivity >= GameManager.max_team_productivity:
+		_on_lose()
 
 
 func _update_bar_color(bar: ProgressBar, style: StyleBoxFlat, inverted: bool) -> void:
@@ -99,6 +102,15 @@ func _update_bar_color(bar: ProgressBar, style: StyleBoxFlat, inverted: bool) ->
 
 
 func update_hud() -> void:
+	if game_manager.current_time.time_to_string() == "16:00":
+		game_manager.current_day += 1
+		game_manager.current_time.set_time(8, 0)
+		
+		for child in game_manager.get_children():
+			child.queue_free()
+
+		GameManager.start_game()
+	
 	day_label.set_text("Day " + str(game_manager.current_day))
 	time_label.set("text", game_manager.current_time.time_to_string())
 

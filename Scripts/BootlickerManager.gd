@@ -4,6 +4,7 @@ class_name BootlickerManager
 var game_manager = GameManager
 
 @onready var bootlicker_scene: PackedScene = preload("res://Scenes/bootlicker.tscn")
+@onready var decay_timer: Timer = Timer.new()
 
 @export_group("Station Capacities")
 @export var max_smokers: int = 2
@@ -96,6 +97,11 @@ func _ready() -> void:
 					GameManager.camera.mouse_interactor.exclude_list.append(child.get_rid())
 
 		bootlicker.set_state(Bootlicker.STATE.WORKING)
+	
+	add_child(decay_timer)
+	decay_timer.timeout.connect(_decay_team_productivity)
+	
+	decay_timer.start(1)
 
 func _connect_area(parent: Node, on_enter: Callable, on_exit: Callable) -> Area3D:
 	for child in parent.get_children():
@@ -262,3 +268,7 @@ func _process(delta: float) -> void:
 					game_manager.team_productivity,
 					game_manager.max_team_productivity
 				)
+
+
+func _decay_team_productivity():
+	GameManager.team_productivity -= 1

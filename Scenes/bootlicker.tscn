@@ -77,11 +77,6 @@ shape = SubResource("CylinderShape3D_2jlrf")
 avoidance_enabled = true
 radius = 0.6
 
-[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1011659157]
-light_color = Color(0.9842146, 1.92523e-06, 0.5551902, 1)
-light_energy = 5.55
-light_cull_mask = 4294967293
-
 [node name="CPUParticles3D" type="GPUParticles3D" parent="." unique_id=1505650205]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95350647, 0)
 sorting_offset = 1.0
