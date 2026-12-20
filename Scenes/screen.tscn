@@ -73,6 +73,7 @@ size = Vector3(0.7363281, 0.625, 0.33609563)
 
 [node name="ClickableObject" type="Node3D" parent="." unique_id=902757828]
 script = ExtResource("1_fq6pb")
+action_left = 9
 metadata/_custom_type_script = "uid://bd03whfcq0ejc"
 
 [node name="Screen" type="MeshInstance3D" parent="ClickableObject" unique_id=708715583]

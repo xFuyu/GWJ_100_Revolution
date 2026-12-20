@@ -12,7 +12,7 @@
 size = Vector3(5.078636, 0.19737244, 5.305725)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0w0jm"]
-size = Vector3(2.3981934, 2.7745361, 2.2363281)
+size = Vector3(2.3981934, 0.2276001, 2.2363281)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j435v"]
 size = Vector3(4.834503, 2.293457, 4.7858276)
@@ -51,7 +51,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.227499, 0.84999907, 7.715
 [node name="Area3D" type="Area3D" parent="Fountain Point" unique_id=4462435]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Fountain Point/Area3D" unique_id=1049430869]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88726807, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.38619995, 0)
 shape = SubResource("BoxShape3D_0w0jm")
 
 [node name="Smoking Point" type="Node3D" parent="." unique_id=2054695859 groups=["smoking_point"]]
