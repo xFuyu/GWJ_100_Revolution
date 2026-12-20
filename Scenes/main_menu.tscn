@@ -408,7 +408,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6680818, 0.74369395, 3.1778
 [node name="Camera3D" type="Camera3D" parent="." unique_id=548985202]
 transform = Transform3D(-0.7386523, -0.17121278, 0.6519809, -0.02720601, 0.9739902, 0.22495106, -0.67353743, 0.14842281, -0.724098, 1.8264651, 1.416171, 2.00784)
 script = ExtResource("4_cp0ys")
-player_target_offset = Vector3(3.575, 0.95, 2.395)
+player_target_offset = Vector3(1.565, 1.105, 2.395)
 camera_offset = Vector3(0, 0, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D" unique_id=514248964]
