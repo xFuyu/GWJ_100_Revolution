@@ -86,6 +86,7 @@ func _on_action_performed(action: ClickActions.Action, _target: ClickableObject)
 		add_objective_progress(1)
 	if action == ClickActions.Action.PRESS_KEYBOARD and current_objective.description == "type_text":
 		add_objective_progress(1)
+		GameManager.stage.get_node("Typing").play()
 	if action == ClickActions.Action.MAKE_COFFEE and current_objective.title == "Make Coffee":
 		add_objective_progress(1)
 	if action == ClickActions.Action.TALK and current_objective.title == "Talk to Coworkers":
@@ -95,6 +96,8 @@ func _on_action_performed(action: ClickActions.Action, _target: ClickableObject)
 	if action == ClickActions.Action.ANSWER_PHONE and current_objective.description == "answer_phone":
 		add_objective_progress(1)
 	if action == ClickActions.Action.MAIL_DELIVERED and current_objective.description == "deliver_mail":
+		add_objective_progress(1)
+	if action == ClickActions.Action.JUMP and current_objective.description == "jump":
 		add_objective_progress(1)
 	
 
@@ -132,6 +135,9 @@ func finish_objective(objective: Objective):
 		set_new_objective(load("res://Art/Tutorial Objectives/pull_objects.tres"))
 		return
 	if(objective.description == "pull_objective"):
+		set_new_objective(load("res://Art/Tutorial Objectives/jump.tres"))
+		return
+	if(objective.description == "jump"):
 		hud.clear_objective_list()
 		set_new_objective(pick_objective())
 		return

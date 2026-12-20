@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://cd2rataqxk0mu" path="res://Art/Sounds/poring.wav" id="14_mu2d3"]
 [ext_resource type="AudioStream" uid="uid://clqt70p7ljjcr" path="res://Art/Sounds/phone_pickup.mp3" id="15_heloe"]
 [ext_resource type="AudioStream" uid="uid://dcnissmgh5woi" path="res://Art/Sounds/swoosh.mp3" id="16_mvn7s"]
+[ext_resource type="AudioStream" uid="uid://clvvxceo2jysx" path="res://Art/Sounds/typing.mp3" id="17_gcam5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_da2ta"]
 size = Vector3(5.078636, 0.19737244, 5.305725)
@@ -174,3 +175,7 @@ stream = ExtResource("15_heloe")
 [node name="Swoosh" type="AudioStreamPlayer" parent="." unique_id=2068072430]
 stream = ExtResource("16_mvn7s")
 volume_db = -10.0
+
+[node name="Typing" type="AudioStreamPlayer" parent="." unique_id=98783447]
+stream = ExtResource("17_gcam5")
+volume_db = -20.0

@@ -14,8 +14,13 @@ func _ready() -> void:
 		if child is AnimationPlayer:
 			char_anim_player = child
 
+var can_move:bool = true
 
 func _physics_process(delta: float) -> void:
+	
+	if not can_move:
+		return
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -23,6 +28,8 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		GameManager.action_performed.emit(ClickActions.Action.JUMP, self)
+		ClickActions.run(ClickActions.Action.JUMP, ClickableObject.new())
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.

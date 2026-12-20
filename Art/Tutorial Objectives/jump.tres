@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Objective" format=3 uid="uid://bgfehfx7cbywy"]
+
+[ext_resource type="Script" uid="uid://74j6kh12n3gb" path="res://Scripts/Objective.gd" id="1_jxql0"]
+
+[resource]
+script = ExtResource("1_jxql0")
+title = "[b]Jump[/b] with [b]Space[/b]"
+description = "jump"
+progress_goal = 3
+productivity = 5
+metadata/_custom_type_script = "uid://74j6kh12n3gb"

@@ -139,6 +139,11 @@ func clear_objective_list():
 		element.queue_free()
 		
 func _on_lose():
+	GameManager.player.can_move = false
+	GameManager.player.hide()
+	
+	GameManager.shift_timer.stop()
+
 	for child in get_children():
 		child.hide()
 	
