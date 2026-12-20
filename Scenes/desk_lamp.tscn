@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bd03whfcq0ejc" path="res://Scripts/ClickableObject.gd" id="1_esayv"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d60hj"]
-size = Vector3(1, 0.2781372, 0.08093262)
+size = Vector3(0.21386719, 0.34902954, 0.19555664)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m1mnf"]
 resource_name = "Material"
@@ -192,7 +192,7 @@ shadow_mesh = SubResource("ArrayMesh_oikry")
 [node name="DeskLamp" type="RigidBody3D" unique_id=425160438]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2065739030]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12918091, -0.001159668)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16462708, -0.001159668)
 shape = SubResource("BoxShape3D_d60hj")
 
 [node name="ClickableObject" type="Node3D" parent="." unique_id=2138480908]
