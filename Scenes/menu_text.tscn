@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://dmn2e0fsocuh4"]
+
+[ext_resource type="PackedScene" uid="uid://doimajiidao5a" path="res://Art/Models/menu_text.glb" id="1_1egnf"]
+[ext_resource type="Script" uid="uid://bd03whfcq0ejc" path="res://Scripts/ClickableObject.gd" id="2_52mak"]
+
+[sub_resource type="Animation" id="Animation_1egnf"]
+length = 0.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.4, 0), Vector3(-0.1250453, 1.2874595, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.1, 1.1, 1.1)]
+}
+
+[sub_resource type="Animation" id="Animation_52mak"]
+resource_name = "hover"
+length = 0.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.4, 0), Vector3(-0.16795623, 1.3285292, 0.1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.105, 1.105, 1.105)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wfqsn"]
+_data = {
+&"RESET": SubResource("Animation_1egnf"),
+&"hover": SubResource("Animation_52mak")
+}
+
+[sub_resource type="Animation" id="Animation_gn0mq"]
+length = 0.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.4, 0, 0), Vector3(0.32080498, -0.08753157, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.1, 1.1, 1.1)]
+}
+
+[sub_resource type="Animation" id="Animation_wfqsn"]
+resource_name = "hover"
+length = 0.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.45, 0, 0), Vector3(0.275, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.1, 1.1, 1.1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gn0mq"]
+_data = {
+&"RESET": SubResource("Animation_gn0mq"),
+&"hover": SubResource("Animation_wfqsn")
+}
+
+[node name="menu_text" unique_id=414302548 instance=ExtResource("1_1egnf")]
+
+[node name="Text" parent="." index="0" unique_id=1600806248]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.4, 0)
+script = ExtResource("2_52mak")
+action_left = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Text" index="0" unique_id=1094404459]
+libraries/ = SubResource("AnimationLibrary_wfqsn")
+
+[node name="Text_001" parent="." index="1" unique_id=899322040]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.4, 0, 0)
+script = ExtResource("2_52mak")
+action_left = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Text_001" index="0" unique_id=1305342994]
+libraries/ = SubResource("AnimationLibrary_gn0mq")

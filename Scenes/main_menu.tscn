@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dy2n05n83edeu" path="res://Scenes/workplace.tscn" id="1_1ehe0"]
 [ext_resource type="PackedScene" uid="uid://dykr68es65eob" path="res://Scenes/plant_1.tscn" id="2_ce3w2"]
 [ext_resource type="PackedScene" uid="uid://cv8o56on0q5dy" path="res://Scenes/desk_lamp.tscn" id="3_n45e2"]
+[ext_resource type="PackedScene" uid="uid://dmn2e0fsocuh4" path="res://Scenes/menu_text.tscn" id="4_ce3w2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h7sww"]
 resource_name = "Material"
@@ -238,34 +239,76 @@ data = PackedVector3Array(-0.25, -1.5, 2.75, -0.25, 1.5, -2.75, -0.25, 1.5, 2.75
 
 [sub_resource type="Animation" id="Animation_1ehe0"]
 length = 0.001
-tracks/0/type = "value"
+tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:rotation")
+tracks/0/path = NodePath(".:rotation:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-0.33879167, 2.4068773, -0.0959561)]
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-0.2268928, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(2.4085543, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-0.027925268, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
 }
 
 [sub_resource type="Animation" id="Animation_ce3w2"]
 resource_name = "drunk"
-length = 5.0
+length = 15.0
 loop_mode = 1
-tracks/0/type = "value"
+tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:rotation")
+tracks/0/path = NodePath(".:rotation:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 2.5, 5),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector3(-0.33879167, 2.4068773, -0.0959561), Vector3(-0.52298784, 2.4164917, -0.098610274), Vector3(-0.33879167, 2.4068773, -0.0959561)]
+"handle_modes": PackedInt32Array(2, 2, 0, 2),
+"points": PackedFloat32Array(-0.2268928, 0, 0, 0.84444445, 0, -0.2268928, -0.4166667, 0, 0, 0, -0.2268928, -0.25, 0, 0.25, 0, -0.2268928, 0, 0, 0.84444445, 0),
+"times": PackedFloat32Array(0, 5.0666666, 10, 15)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2, 0, 2),
+"points": PackedFloat32Array(2.3722582, 0, 0, 0.84444445, 0.006049355, 2.4085543, -0.4166667, 0, 0, 0, 2.4085543, -0.25, 0, 0.25, 0, 2.3722582, 0, 0, 0.84444445, 0.006049355),
+"times": PackedFloat32Array(0, 5.0666666, 10, 15)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 2, 0, 2),
+"points": PackedFloat32Array(-0.027925259, 0, 0, 0.84444445, -0.013089971, -0.10646509, -0.4166667, 0.013089971, 0, 0, -0.027925268, -0.25, 0, 0.25, 0, -0.027925259, 0, 0, 0.84444445, -0.013089971),
+"times": PackedFloat32Array(0, 5.0666666, 10, 15)
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_n45e2"]
@@ -357,7 +400,7 @@ shape = SubResource("ConcavePolygonShape3D_4nkqq")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6680818, 0.74369395, 3.1778207)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=548985202]
-transform = Transform3D(-0.7172621, -0.29286528, 0.63226974, -0.09036285, 0.9388182, 0.33234766, -0.69091946, 0.1812467, -0.69984275, 1.8992598, 1.416171, 1.9416633)
+transform = Transform3D(-0.7386523, -0.17121278, 0.6519809, -0.02720601, 0.9739902, 0.22495106, -0.67353743, 0.14842281, -0.724098, 1.8264651, 1.416171, 2.00784)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D" unique_id=514248964]
 libraries/ = SubResource("AnimationLibrary_n45e2")
@@ -370,3 +413,6 @@ environment = SubResource("Environment_ce3w2")
 transform = Transform3D(0.9207488, -0.28551722, 0.2658977, -0.071087055, 0.54734, 0.83388585, -0.38362518, -0.78670126, 0.48366606, 0, 0, 0)
 shadow_enabled = true
 directional_shadow_mode = 0
+
+[node name="menu_text" parent="." unique_id=414302548 instance=ExtResource("4_ce3w2")]
+transform = Transform3D(-0.08275182, 0, 0.08690303, 0, 0.12, 0, -0.08690303, 0, -0.08275182, 1.2887506, 0.9729564, 2.9182956)
