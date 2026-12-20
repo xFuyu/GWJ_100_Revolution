@@ -13,9 +13,13 @@ var initialized: bool = false
 var game_manager = GameManager
 
 func _ready() -> void:
+	
+	
 	player = game_manager.player
 	wall_occlusion = get_node_or_null("WallOcclusionHandler") as WallOcclusionHandler
 	mouse_interactor = get_node_or_null("MouseInteractor") as MouseInteractor
+
+
 
 	if wall_occlusion:
 		wall_occlusion.setup(self, player, player_target_offset)
@@ -24,11 +28,16 @@ func _ready() -> void:
 
 	if mouse_interactor:
 		mouse_interactor.setup(self, player, wall_occlusion)
+		print("Mouse interaktor gefunden")
 	else:
 		push_error("CameraFollow: Child-Node 'MouseInteractor' nicht gefunden!")
+		
+	
 
 func _physics_process(_delta: float) -> void:
 	if not player:
+		return
+	if(GameManager.current_day == -1):
 		return
 
 	var target: Vector3 = player.global_position + player_target_offset

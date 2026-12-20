@@ -17,11 +17,11 @@ var team_productivity: float = 0.0
 @onready var bootlicker_manager: BootlickerManager = BootlickerManager.new()
 @onready var objective_manager: ObjectiveManager = ObjectiveManager.new()
 @onready var shift_timer: Timer = Timer.new()
+@onready var menu_scene: PackedScene =preload("res://Scenes/main_menu.tscn")
 
 
 func _ready() -> void:
-	if current_day == -1:
-		return
+	
 	# Time Setup // Alle 5 Sekunden vergehen 15, heisst 20 sekunden fuer ne stunde und 150 Sekunden/ Tag
 	# das heisst bei 7 tagen sinds mindestens 18 Minuten. In der Zeit laufen aber auch manche unskippable events wie
 	# Chef Dialog
@@ -43,8 +43,21 @@ func _ready() -> void:
 	player.position.y += 2
 	player.position.x = 0
 	player.position.z = 27
+	
+	if current_day == -1:
+		go_to_menu()
 
 
 func add_team_productivity(amount: float) -> void:
 	team_productivity = clampf(team_productivity + amount, 0.0, max_team_productivity)
 	team_productivity_changed.emit(team_productivity, max_team_productivity)
+
+
+
+func go_to_menu():
+	current_day = -1
+	for child in get_children():
+		child.queue_free()
+	
+	var main_menu = menu_scene.instantiate()
+	add_child(main_menu)
