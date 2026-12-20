@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Objective" format=3 uid="uid://bvyjs580mr8im"]
+
+[ext_resource type="Script" uid="uid://74j6kh12n3gb" path="res://Scripts/Objective.gd" id="1_k3oph"]
+
+[resource]
+script = ExtResource("1_k3oph")
+title = "Deliver package from the Parking Lot to the Boss"
+description = "deliver_mail"
+progress_goal = 1
+metadata/_custom_type_script = "uid://74j6kh12n3gb"

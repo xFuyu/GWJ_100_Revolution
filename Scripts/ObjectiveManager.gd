@@ -85,6 +85,10 @@ func _on_action_performed(action: ClickActions.Action, _target: ClickableObject)
 		add_objective_progress(1)
 	if action == ClickActions.Action.CUBE_SHREDDED and current_objective.title == "Shred Archive Cubes":
 		add_objective_progress(1)
+	if action == ClickActions.Action.ANSWER_PHONE and current_objective.description == "answer_phone":
+		add_objective_progress(1)
+	if action == ClickActions.Action.MAIL_DELIVERED and current_objective.description == "deliver_mail":
+		add_objective_progress(1)
 	
 
 func add_objective_progress(amount: int):
@@ -103,6 +107,9 @@ func set_new_objective(objective: Objective):
 	hud.add_objective(current_objective)
 	hud.update_current_objective(current_objective)
 	hud.active_objective.enter_animation()
+	
+	if(objective.description == "deliver_mail"):
+		print("This is where the mailman should come and drop of the package")
 
 
 func finish_objective(objective: Objective):

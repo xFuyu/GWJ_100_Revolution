@@ -44,9 +44,10 @@ func _physics_process(delta: float) -> void:
 	
 	
 	if(abs(velocity.x) > 0 or abs(velocity.z) > 0):
-		print("should be playing walking")
+		#print("should be playing walking")
 		if(char_anim_player.current_animation == "Walk"):
-			print("good")
+		#	print("good")
+			pass
 		else:
 			char_anim_player.play("Walk")
 	else:

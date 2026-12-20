@@ -1,7 +1,7 @@
 @tool
 class_name ClickActions
 
-enum Action { NOTHING, PRINT_NAME, HIDE, DELETE, PRINT_PAPER, PICKUP, PUSH, PULL, TALK, PRESS_KEYBOARD, MAKE_COFFEE, PRESS_ARCHIVE_OMAT, CUBE_SHREDDED}
+enum Action { NOTHING, PRINT_NAME, HIDE, DELETE, PRINT_PAPER, PICKUP, PUSH, PULL, TALK, PRESS_KEYBOARD, MAKE_COFFEE, PRESS_ARCHIVE_OMAT, CUBE_SHREDDED, ANSWER_PHONE, MAIL_DELIVERED}
 
 static func run(action: Action, target: ClickableObject) -> void:
 	match action:
@@ -39,4 +39,8 @@ static func run(action: Action, target: ClickableObject) -> void:
 		Action.PRESS_ARCHIVE_OMAT:
 			GameManager.action_performed.emit(action, target)
 		Action.CUBE_SHREDDED:
+			GameManager.action_performed.emit(action, target)
+		Action.ANSWER_PHONE:
+			GameManager.action_performed.emit(action, target)
+		Action.MAIL_DELIVERED:
 			GameManager.action_performed.emit(action, target)

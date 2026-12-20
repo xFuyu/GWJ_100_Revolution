@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Objective" format=3 uid="uid://jwb2cs81kncn"]
+
+[ext_resource type="Script" uid="uid://74j6kh12n3gb" path="res://Scripts/Objective.gd" id="1_0lnt4"]
+
+[resource]
+script = ExtResource("1_0lnt4")
+title = "Answer the Phone in the Meeting Room"
+description = "answer_phone"
+progress_goal = 1
+metadata/_custom_type_script = "uid://74j6kh12n3gb"

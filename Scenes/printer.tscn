@@ -74,7 +74,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_ckjk0")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_v7fih"]
-size = Vector3(0.4385043, 0.25, 0.4)
+size = Vector3(0.28419358, 0.2255249, 0.38408202)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iemwx"]
 resource_name = "Paper"
@@ -319,7 +319,7 @@ script = ExtResource("1_v7fih")
 [node name="Printer" type="Node3D" parent="." unique_id=1409299511 node_paths=PackedStringArray("outline_targets")]
 script = ExtResource("1_di2n8")
 action_left = 4
-outline_targets = [NodePath("Cube"), NodePath("Cube_002")]
+outline_targets = [NodePath("Cube"), NodePath("Cube_002"), NodePath("Cube_003"), NodePath("Cube_004"), NodePath("Cylinder"), NodePath("Cylinder_001"), NodePath("Cylinder_002")]
 push_force = 0.0
 pull_force = 0.0
 metadata/_custom_type_script = "uid://bd03whfcq0ejc"
@@ -331,6 +331,7 @@ mesh = SubResource("ArrayMesh_d7rnf")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06925215, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Printer/Cube/StaticBody3D" unique_id=1533784851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07715537, -0.012237549, 0.007958993)
 shape = SubResource("BoxShape3D_v7fih")
 
 [node name="Printpoint" type="Node3D" parent="Printer" unique_id=658831557]

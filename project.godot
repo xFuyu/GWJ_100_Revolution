@@ -47,6 +47,9 @@ printing_point=""
 kitchen_point=""
 fountain_point=""
 toilet_point=""
+mail_package=""
+boss_area=""
+player="Crazy das wir die Gruppe jetzt erst haben"
 
 [gui]
 

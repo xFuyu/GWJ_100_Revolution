@@ -17,6 +17,7 @@ var active_objective: TodoElement
 var _personal_bar_style: StyleBoxFlat
 var _personal_bar_tween: Tween
 
+
 @onready var team_productivity_bar: ProgressBar = $"CanvasLayer/Team Productivity Bar"
 var _team_bar_style: StyleBoxFlat
 var _team_bar_tween: Tween
