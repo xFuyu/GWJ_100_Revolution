@@ -6,7 +6,7 @@ class_name PlayerCamera
 @export var follow_speed: float = 0.05
 
 var wall_occlusion: WallOcclusionHandler
-var mouse_interactor: MouseInteractor
+@export var mouse_interactor: MouseInteractor
 var player: CharacterBody3D
 var initialized: bool = false
 

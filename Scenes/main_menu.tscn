@@ -4,7 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://dykr68es65eob" path="res://Scenes/plant_1.tscn" id="2_ce3w2"]
 [ext_resource type="PackedScene" uid="uid://cv8o56on0q5dy" path="res://Scenes/desk_lamp.tscn" id="3_n45e2"]
 [ext_resource type="PackedScene" uid="uid://dmn2e0fsocuh4" path="res://Scenes/menu_text.tscn" id="4_ce3w2"]
+[ext_resource type="Script" uid="uid://csoga1nnd18qm" path="res://Scripts/CameraFollow.gd" id="4_cp0ys"]
+[ext_resource type="Script" uid="uid://cuv66qus1gwse" path="res://Scripts/MouseInteractor.gd" id="4_opfnp"]
+[ext_resource type="Material" uid="uid://beau6qdc3cdnr" path="res://Art/Materials/outline_material.tres" id="5_cp0ys"]
 [ext_resource type="PackedScene" uid="uid://37u3wj6tf74" path="res://Scenes/title.tscn" id="5_n45e2"]
+[ext_resource type="Material" uid="uid://bumcw0d8ocq1g" path="res://Art/Materials/outline_material_outofrange.tres" id="6_trj04"]
+[ext_resource type="PackedScene" uid="uid://cliwjhajrmvf6" path="res://Scenes/player.tscn" id="8_yhxw7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h7sww"]
 resource_name = "Material"
@@ -402,10 +407,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6680818, 0.74369395, 3.1778
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=548985202]
 transform = Transform3D(-0.7386523, -0.17121278, 0.6519809, -0.02720601, 0.9739902, 0.22495106, -0.67353743, 0.14842281, -0.724098, 1.8264651, 1.416171, 2.00784)
+script = ExtResource("4_cp0ys")
+player_target_offset = Vector3(3.575, 0.95, 2.395)
+camera_offset = Vector3(0, 0, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D" unique_id=514248964]
 libraries/ = SubResource("AnimationLibrary_n45e2")
 autoplay = &"drunk"
+
+[node name="MouseInteractor" type="Node" parent="Camera3D" unique_id=573695647]
+script = ExtResource("4_opfnp")
+outline_material = ExtResource("5_cp0ys")
+out_of_range_outline_material = ExtResource("6_trj04")
+metadata/_custom_type_script = "uid://cuv66qus1gwse"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=522920503]
 environment = SubResource("Environment_ce3w2")
@@ -419,4 +433,7 @@ directional_shadow_mode = 0
 transform = Transform3D(-0.08275182, 0, 0.08690303, 0, 0.12, 0, -0.08690303, 0, -0.08275182, 1.2887506, 0.9729564, 2.9182956)
 
 [node name="title" parent="." unique_id=767457808 instance=ExtResource("5_n45e2")]
-transform = Transform3D(-0.11665826, 0.042201195, 0.16320206, 0.00038978603, 0.19853897, -0.051060084, -0.1685696, -0.028746178, -0.113061756, 0.24098802, 1.7108055, 2.9019885)
+transform = Transform3D(-0.10181979, 0.17004266, -0.052376002, -0.029672634, -0.07572866, -0.18817468, -0.17543451, -0.085881814, 0.06222579, 0.24098802, 1.7108055, 2.9019885)
+
+[node name="Player" parent="." unique_id=2045034074 instance=ExtResource("8_yhxw7")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 3.344867, 0.9110396, 1.2461543)
