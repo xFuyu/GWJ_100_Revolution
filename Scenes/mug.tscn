@@ -70,10 +70,6 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_vxoja")
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_h3i88"]
-height = 0.05439453
-radius = 0.061035156
-
 [sub_resource type="ArrayMesh" id="ArrayMesh_1wj2n"]
 _surfaces = [{
 "aabb": AABB(-0.06256253, -0.012512508, -0.06256253, 0.1174376, 0.025025016, 0.08177201),
@@ -106,24 +102,27 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_1wj2n")
 
-[node name="Mug" type="Node3D" unique_id=712164908]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_71udy"]
+height = 0.14924568
+radius = 0.09326172
+
+[node name="Mug" type="RigidBody3D" unique_id=710800068]
+mass = 0.5
 
 [node name="ClickableObject" type="Node3D" parent="." unique_id=1377200032 node_paths=PackedStringArray("outline_targets")]
 script = ExtResource("1_71udy")
-action_left = 9
+action_left = 6
+action_right = 7
 outline_targets = [NodePath("Cone")]
 metadata/_custom_type_script = "uid://bd03whfcq0ejc"
 
 [node name="Cone" type="MeshInstance3D" parent="ClickableObject" unique_id=173529944]
 mesh = SubResource("ArrayMesh_8ubrl")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="ClickableObject/Cone" unique_id=968664764]
-transform = Transform3D(1.265, 0, 0, 0, 1.265, 0, 0, 0, 1.265, 0, 0, -0.0009833574)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ClickableObject/Cone/StaticBody3D" unique_id=1833459532]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, -0.02783202, 0)
-shape = SubResource("CylinderShape3D_h3i88")
-
 [node name="Torus_002" type="MeshInstance3D" parent="ClickableObject" unique_id=89958601]
 transform = Transform3D(5.9604645e-08, 1, -2.9802322e-08, -0.9238795, 5.9604645e-08, 0.38268352, 0.38268352, -2.9802322e-08, 0.9238795, 0, 0, -0.085)
 mesh = SubResource("ArrayMesh_k5pbg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1682313401]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 3.532602e-11, -0.00040408224, -0.0009833574)
+shape = SubResource("CylinderShape3D_71udy")

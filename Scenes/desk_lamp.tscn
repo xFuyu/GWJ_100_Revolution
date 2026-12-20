@@ -192,21 +192,22 @@ shadow_mesh = SubResource("ArrayMesh_oikry")
 [node name="DeskLamp" type="RigidBody3D" unique_id=425160438]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2065739030]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16462708, -0.001159668)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.33803636, -0.001159668)
 shape = SubResource("BoxShape3D_d60hj")
 
 [node name="ClickableObject" type="Node3D" parent="." unique_id=2138480908]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 script = ExtResource("1_esayv")
 action_left = 6
 action_right = 7
 metadata/_custom_type_script = "uid://bd03whfcq0ejc"
 
 [node name="BézierCurve" type="MeshInstance3D" parent="ClickableObject" unique_id=922394751]
-transform = Transform3D(0, -0.14369881, -1.084896e-08, -0.14369881, 8.1907377e-16, -1.084896e-08, 1.084896e-08, 1.084896e-08, -0.14369881, 0, 0.15688522, 0.03195001)
+transform = Transform3D(6.281276e-09, -0.14369881, -2.1697918e-08, -0.14369881, -6.2812746e-09, -1.084896e-08, 1.0848959e-08, 2.1697918e-08, -0.14369881, 0, 0.15688522, 0.03195001)
 mesh = SubResource("ArrayMesh_yc5ir")
 
 [node name="Cylinder" type="MeshInstance3D" parent="ClickableObject" unique_id=957573384]
-transform = Transform3D(0.07541312, 0, 0, 0, -0.0052935155, 0, 0, 0, 0.07582852, 0, 0, 0)
+transform = Transform3D(0.07541312, 0, -6.62914e-09, 0, -0.0052935155, 0, 6.5928245e-09, 0, 0.07582852, 0, 0, 0)
 mesh = SubResource("ArrayMesh_1wdr4")
 
 [node name="Cylinder_001" type="MeshInstance3D" parent="ClickableObject" unique_id=2066345816]
@@ -214,5 +215,9 @@ transform = Transform3D(0.033164952, 0, 0, 0, 0.02515571, -0.021612596, 0, 0.021
 mesh = SubResource("ArrayMesh_mtu2d")
 
 [node name="Sphere" type="MeshInstance3D" parent="ClickableObject" unique_id=1197964519]
-transform = Transform3D(0.031402044, 0, 0, 0, 0.02224416, 0.022164961, 0, -0.022164961, 0.02224416, 0, 0.26467314, -0.040307168)
+transform = Transform3D(0.031402044, 0, 0, 0, 0.022244157, 0.022164963, 0, -0.022164963, 0.022244157, 0, 0.26467314, -0.040307168)
 mesh = SubResource("ArrayMesh_80ln4")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=771657830]
+transform = Transform3D(1, 0, 0, 0, 0.6614227, 0.7500134, 0, -0.7500134, 0.6614227, 0, 0.4817097, -0.12554432)
+spot_range = 1.0
