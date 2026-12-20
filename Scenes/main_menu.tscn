@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dykr68es65eob" path="res://Scenes/plant_1.tscn" id="2_ce3w2"]
 [ext_resource type="PackedScene" uid="uid://cv8o56on0q5dy" path="res://Scenes/desk_lamp.tscn" id="3_n45e2"]
 [ext_resource type="PackedScene" uid="uid://dmn2e0fsocuh4" path="res://Scenes/menu_text.tscn" id="4_ce3w2"]
+[ext_resource type="PackedScene" uid="uid://37u3wj6tf74" path="res://Scenes/title.tscn" id="5_n45e2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h7sww"]
 resource_name = "Material"
@@ -416,3 +417,6 @@ directional_shadow_mode = 0
 
 [node name="menu_text" parent="." unique_id=414302548 instance=ExtResource("4_ce3w2")]
 transform = Transform3D(-0.08275182, 0, 0.08690303, 0, 0.12, 0, -0.08690303, 0, -0.08275182, 1.2887506, 0.9729564, 2.9182956)
+
+[node name="title" parent="." unique_id=767457808 instance=ExtResource("5_n45e2")]
+transform = Transform3D(-0.11665826, 0.042201195, 0.16320206, 0.00038978603, 0.19853897, -0.051060084, -0.1685696, -0.028746178, -0.113061756, 0.24098802, 1.7108055, 2.9019885)
