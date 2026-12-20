@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bd03whfcq0ejc" path="res://Scripts/ClickableObject.gd" id="1_di2n8"]
 [ext_resource type="Script" uid="uid://cd3vdgh7c0pdp" path="res://Scripts/printer.gd" id="1_v7fih"]
+[ext_resource type="AudioStream" uid="uid://br6dt4e3njfjg" path="res://Art/Sounds/printer.wav" id="3_c5w5y"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yubfu"]
 resource_name = "Material"
@@ -360,3 +361,6 @@ mesh = SubResource("ArrayMesh_fra7i")
 [node name="Cylinder_002" type="MeshInstance3D" parent="Printer" unique_id=265055778]
 transform = Transform3D(-1.1920929e-07, 1, 0, 1.1920929e-07, 0, 1, 1, 1.1920929e-07, -1.1920929e-07, -0.14992888, 0.09355203, -0.13)
 mesh = SubResource("ArrayMesh_gjctc")
+
+[node name="Printer2" type="AudioStreamPlayer" parent="." unique_id=2042470907]
+stream = ExtResource("3_c5w5y")

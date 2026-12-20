@@ -8,6 +8,14 @@
 [ext_resource type="Script" uid="uid://y2sbaichtehu" path="res://Scripts/mail_dropof_area.gd" id="6_0w0jm"]
 [ext_resource type="AudioStream" uid="uid://xafd56qs8tfl" path="res://Art/Sounds/theofficegoeswild.ogg" id="7_j435v"]
 [ext_resource type="PackedScene" uid="uid://b4i0iij5fmxwx" path="res://Scenes/boss.tscn" id="8_wsumi"]
+[ext_resource type="AudioStream" uid="uid://cbl3xhrw8hvdk" path="res://Art/Sounds/phone.mp3" id="9_duh80"]
+[ext_resource type="AudioStream" uid="uid://cgt1o2qs5jxp6" path="res://Art/Sounds/honk.mp3" id="10_225tn"]
+[ext_resource type="AudioStream" uid="uid://chel45juj8lva" path="res://Art/Sounds/success2.mp3" id="11_c70fu"]
+[ext_resource type="AudioStream" uid="uid://cbt1wfyd8050c" path="res://Art/Sounds/success.mp3" id="12_mu2d3"]
+[ext_resource type="AudioStream" uid="uid://br6dt4e3njfjg" path="res://Art/Sounds/printer.wav" id="13_heloe"]
+[ext_resource type="AudioStream" uid="uid://cd2rataqxk0mu" path="res://Art/Sounds/poring.wav" id="14_mu2d3"]
+[ext_resource type="AudioStream" uid="uid://clqt70p7ljjcr" path="res://Art/Sounds/phone_pickup.mp3" id="15_heloe"]
+[ext_resource type="AudioStream" uid="uid://dcnissmgh5woi" path="res://Art/Sounds/swoosh.mp3" id="16_mvn7s"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_da2ta"]
 size = Vector3(5.078636, 0.19737244, 5.305725)
@@ -137,3 +145,32 @@ shape = SubResource("BoxShape3D_aniip")
 
 [node name="boss" parent="." unique_id=1212148811 instance=ExtResource("8_wsumi")]
 transform = Transform3D(1.03, 0, 0, 0, 1.03, 0, 0, 0, 1.03, 1.0826272, 1.7507589, 0.52882445)
+
+[node name="Phone" type="AudioStreamPlayer" parent="." unique_id=2055560414]
+stream = ExtResource("9_duh80")
+volume_db = -20.0
+
+[node name="Honk" type="AudioStreamPlayer" parent="." unique_id=1553273586]
+stream = ExtResource("10_225tn")
+volume_db = -10.0
+
+[node name="Success2" type="AudioStreamPlayer" parent="." unique_id=964626045]
+stream = ExtResource("11_c70fu")
+volume_db = -20.0
+
+[node name="Success" type="AudioStreamPlayer" parent="." unique_id=954226147]
+stream = ExtResource("12_mu2d3")
+volume_db = -20.0
+
+[node name="Printer2" type="AudioStreamPlayer" parent="." unique_id=441994565]
+stream = ExtResource("13_heloe")
+
+[node name="Poring" type="AudioStreamPlayer" parent="." unique_id=507914760]
+stream = ExtResource("14_mu2d3")
+
+[node name="PhonePickup" type="AudioStreamPlayer" parent="." unique_id=330022556]
+stream = ExtResource("15_heloe")
+
+[node name="Swoosh" type="AudioStreamPlayer" parent="." unique_id=2068072430]
+stream = ExtResource("16_mvn7s")
+volume_db = -10.0

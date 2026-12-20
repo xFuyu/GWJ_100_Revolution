@@ -115,11 +115,14 @@ func set_new_objective(objective: Objective):
 	hud.update_current_objective(current_objective)
 	hud.active_objective.enter_animation()
 	
-	if(objective.description == "deliver_mail"):
-		print("This is where the mailman should come and drop of the package")
+	if objective.description == "deliver_mail":
+		$"/root/GameManager/OfficeCombined/Honk".play()
+	elif objective.description == "answer_phone":
+		$"/root/GameManager/OfficeCombined/Phone".play()
 
 
 func finish_objective(objective: Objective):
+	$"/root/GameManager/OfficeCombined/Success".play()
 	print("Finished objective: " + objective.title + " Gained " + str(objective.productivity) + " personal Productivity")
 	personal_productivity = clampf(personal_productivity + objective.productivity, 0.0, max_productivity)
 	GameManager.add_team_productivity(objective.productivity * 0.2)
@@ -132,5 +135,9 @@ func finish_objective(objective: Objective):
 		hud.clear_objective_list()
 		set_new_objective(pick_objective())
 		return
+	elif objective.description == "make_coffee":
+		$"/root/GameManager/OfficeCombined/Poring".play()
+	elif objective.description == "answer_phone":
+		$"/root/GameManager/OfficeCombined/PhonePickup".play()
 	
 	set_new_objective(pick_objective())

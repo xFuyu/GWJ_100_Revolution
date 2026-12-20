@@ -101,7 +101,7 @@ func _ready() -> void:
 	add_child(decay_timer)
 	decay_timer.timeout.connect(_decay_team_productivity)
 	
-	decay_timer.start(1)
+	decay_timer.start(3)
 
 func _connect_area(parent: Node, on_enter: Callable, on_exit: Callable) -> Area3D:
 	for child in parent.get_children():

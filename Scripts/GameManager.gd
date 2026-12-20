@@ -32,7 +32,8 @@ func start_game():
 	for child in get_children():
 		child.queue_free()
 
-	instantiate()
+	_instantiate()
+
 	team_productivity = 0.0
 
 	# Time Setup // Alle 5 Sekunden vergehen 15, heisst 20 sekunden fuer ne stunde und 150 Sekunden/ Tag
@@ -71,7 +72,7 @@ func go_to_menu():
 	add_child(main_menu)
 
 
-func instantiate():
+func _instantiate():
 	player = preload("res://Scenes/player.tscn").instantiate()
 	stage = preload("res://Scenes/office_combined.tscn").instantiate()
 	camera = preload("res://Scenes/camera.tscn").instantiate()
