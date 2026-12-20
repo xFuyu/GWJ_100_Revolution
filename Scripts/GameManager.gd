@@ -21,7 +21,16 @@ var team_productivity: float = 0.0
 
 
 func _ready() -> void:
+	start_game()
+
+func start_game():
+	for child in get_children():
+		child.queue_free()
 	
+	
+	if current_day == -1:
+		go_to_menu()
+		return
 	# Time Setup // Alle 5 Sekunden vergehen 15, heisst 20 sekunden fuer ne stunde und 150 Sekunden/ Tag
 	# das heisst bei 7 tagen sinds mindestens 18 Minuten. In der Zeit laufen aber auch manche unskippable events wie
 	# Chef Dialog
@@ -44,8 +53,6 @@ func _ready() -> void:
 	player.position.x = 0
 	player.position.z = 27
 	
-	if current_day == -1:
-		go_to_menu()
 
 
 func add_team_productivity(amount: float) -> void:
