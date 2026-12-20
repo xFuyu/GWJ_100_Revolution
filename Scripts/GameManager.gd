@@ -21,16 +21,19 @@ var team_productivity: float = 0.0
 
 
 func _ready() -> void:
+	if current_day == -1:
+		go_to_menu()
+		return
+
 	start_game()
 
 func start_game():
 	for child in get_children():
 		child.queue_free()
-	
-	
-	if current_day == -1:
-		go_to_menu()
-		return
+
+	instantiate()
+	team_productivity = 0.0
+
 	# Time Setup // Alle 5 Sekunden vergehen 15, heisst 20 sekunden fuer ne stunde und 150 Sekunden/ Tag
 	# das heisst bei 7 tagen sinds mindestens 18 Minuten. In der Zeit laufen aber auch manche unskippable events wie
 	# Chef Dialog
@@ -52,7 +55,6 @@ func start_game():
 	player.position.y += 2
 	player.position.x = 0
 	player.position.z = 27
-	
 
 
 func add_team_productivity(amount: float) -> void:
@@ -60,11 +62,20 @@ func add_team_productivity(amount: float) -> void:
 	team_productivity_changed.emit(team_productivity, max_team_productivity)
 
 
-
 func go_to_menu():
-	current_day = -1
 	for child in get_children():
 		child.queue_free()
 	
 	var main_menu = menu_scene.instantiate()
 	add_child(main_menu)
+
+
+func instantiate():
+	player = preload("res://Scenes/player.tscn").instantiate()
+	stage = preload("res://Scenes/office_combined.tscn").instantiate()
+	camera = preload("res://Scenes/camera.tscn").instantiate()
+	hud = preload("res://Scenes/hud.tscn").instantiate()
+	bootlicker_manager = BootlickerManager.new()
+	objective_manager = ObjectiveManager.new()
+	shift_timer = Timer.new()
+	menu_scene =preload("res://Scenes/main_menu.tscn")

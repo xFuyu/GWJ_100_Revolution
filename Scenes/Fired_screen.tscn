@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bwchv0qwvyt7l"]
 
+[ext_resource type="Script" uid="uid://dfy7gphbvmv0n" path="res://Scenes/fired_screen.gd" id="1_lh0rc"]
+
 [sub_resource type="Gradient" id="Gradient_80uh0"]
 colors = PackedColorArray(0, 0, 0, 0.5921569, 1, 1, 1, 0.2901961)
 
@@ -18,6 +20,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_lh0rc")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1189646203]
 layout_mode = 1
@@ -66,3 +69,7 @@ text = "Menu"
 [node name="Quit" type="Button" parent="VBoxContainer" unique_id=226957433]
 layout_mode = 2
 text = "Quit"
+
+[connection signal="button_down" from="VBoxContainer/Restart Day Button" to="." method="_on_restart_day_button_button_down"]
+[connection signal="button_down" from="VBoxContainer/Quit to Menu" to="." method="_on_quit_to_menu_button_down"]
+[connection signal="button_down" from="VBoxContainer/Quit" to="." method="_on_quit_button_down"]
