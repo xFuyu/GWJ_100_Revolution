@@ -1590,6 +1590,12 @@ shadow_mesh = SubResource("ArrayMesh_h25bu")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_n6bjx"]
 data = PackedVector3Array(-0.25, -1.5, 1.25, -0.25, 1.5, -2.25, -0.25, 1.5, 1.25, -0.25, -1.5, 1.25, -0.25, -1.5, -2.25, -0.25, 1.5, -2.25, -0.25, -1.5, -2.25, 0.25, 1.5, -2.25, -0.25, 1.5, -2.25, -0.25, -1.5, -2.25, 0.25, -1.5, -2.25, 0.25, 1.5, -2.25, 0.25, -1.5, -2.25, 0.25, 1.5, 1.25, 0.25, 1.5, -2.25, 0.25, -1.5, -2.25, 0.25, -1.5, 1.25, 0.25, 1.5, 1.25, -0.25, -1.5, -2.25, 0.25, -1.5, 1.25, 0.25, -1.5, -2.25, -0.25, -1.5, -2.25, -0.25, -1.5, 1.25, 0.25, -1.5, 1.25, 0.25, 1.5, -2.25, -0.25, 1.5, 1.25, -0.25, 1.5, -2.25, 0.25, 1.5, -2.25, 0.25, 1.5, 1.25, -0.25, 1.5, 1.25, 6.25, -1.5, 1.75, -0.25, 1.5, 1.75, 6.25, 1.5, 1.75, 6.25, -1.5, 1.75, -0.25, -1.5, 1.75, -0.25, 1.5, 1.75, -0.25, -1.5, 1.75, -0.25, 1.5, 1.25, -0.25, 1.5, 1.75, -0.25, -1.5, 1.75, -0.25, -1.5, 1.25, -0.25, 1.5, 1.25, -0.25, -1.5, 1.25, 6.25, 1.5, 1.25, -0.25, 1.5, 1.25, -0.25, -1.5, 1.25, 6.25, -1.5, 1.25, 6.25, 1.5, 1.25, 6.25, -1.5, 1.25, 6.25, 1.5, 1.75, 6.25, 1.5, 1.25, 6.25, -1.5, 1.25, 6.25, -1.5, 1.75, 6.25, 1.5, 1.75, -0.25, -1.5, 1.75, 6.25, -1.5, 1.25, -0.25, -1.5, 1.25, -0.25, -1.5, 1.75, 6.25, -1.5, 1.75, 6.25, -1.5, 1.25, -0.25, 1.5, 1.25, 6.25, 1.5, 1.75, -0.25, 1.5, 1.75, -0.25, 1.5, 1.25, 6.25, 1.5, 1.25, 6.25, 1.5, 1.75)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c5u01"]
+albedo_color = Color(0.8117647, 0.7764706, 0.72156864, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_n6bjx"]
+material = SubResource("StandardMaterial3D_c5u01")
+
 [node name="Office New" type="Node3D" unique_id=1969971274]
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1046000927]
@@ -2074,3 +2080,25 @@ transform = Transform3D(0.37848508, 0, -0.92560744, 0, 1, 0, 0.92560744, 0, 0.37
 
 [node name="DeskLamp9" parent="." unique_id=405256347 instance=ExtResource("17_mjvab")]
 transform = Transform3D(-0.58825195, 0, -0.8086777, 0, 1, 0, 0.8086777, 0, -0.58825195, -9.560852, 1.5123498, -14.149218)
+
+[node name="Vase3" parent="." unique_id=327217946 instance=ExtResource("12_8ovwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2907, 0.30675638, -13.880727)
+
+[node name="Vase4" parent="." unique_id=1615604128 instance=ExtResource("12_8ovwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.269684, 0.30675542, -13.970173)
+
+[node name="Vase5" parent="." unique_id=777891483 instance=ExtResource("12_8ovwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.408603, 0.30675542, -13.83661)
+
+[node name="plant_4" parent="." unique_id=304365396 instance=ExtResource("11_xf1t1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20057869, -0.0009989738, 7.4883246)
+
+[node name="plant_5" parent="." unique_id=824050848 instance=ExtResource("11_xf1t1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.276186, 1.9073486e-06, 27.827438)
+
+[node name="plant_6" parent="." unique_id=926859874 instance=ExtResource("11_xf1t1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.238071, 9.536743e-07, 27.594082)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1723082378]
+transform = Transform3D(2.945, 0, 0, 0, 2.945, 0, 0, 0, 2.945, -4.2505207, 0, 3.249702)
+mesh = SubResource("PlaneMesh_n6bjx")
