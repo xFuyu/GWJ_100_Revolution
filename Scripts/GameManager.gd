@@ -3,7 +3,7 @@ extends Node
 signal action_performed(action: ClickActions.Action, target: ClickableObject)
 signal team_productivity_changed(new_value: float, max_value: float)
 
-var current_day: int = 2
+var current_day: int = -1
 var current_time: TimeClass = TimeClass.new()
 
 var productivity: int = 50 # Hinweis: HUD/ObjectiveManager nutzen aktuell ObjectiveManager.personal_productivity
@@ -20,6 +20,8 @@ var team_productivity: float = 0.0
 
 
 func _ready() -> void:
+	if current_day == -1:
+		return
 	# Time Setup // Alle 5 Sekunden vergehen 15, heisst 20 sekunden fuer ne stunde und 150 Sekunden/ Tag
 	# das heisst bei 7 tagen sinds mindestens 18 Minuten. In der Zeit laufen aber auch manche unskippable events wie
 	# Chef Dialog
