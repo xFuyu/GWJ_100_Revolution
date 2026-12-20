@@ -11,6 +11,7 @@ var game_manager = GameManager
 @export var max_kitchen: int = 3
 @export var max_fountain: int = 2
 @export var toilet_queue_spacing: float = 1.6
+@export var toilet_refresh_interval: float = 0.5
 
 @export_group("Team Productivity")
 @export var base_productivity_per_worker: float = 2.0 # pro Sekunde im WORKING-State
@@ -18,9 +19,8 @@ var game_manager = GameManager
 @export var productivity_tick_interval: float = 0.5
 
 var _productivity_accum: float = 0.0
+var _toilet_refresh_accum: float = 0.0
 var team_productivity_rate: float = 0.0 # Aktuelle Summe/Sek. (nützlich für Debug/UI)
-
-
 
 var bootlicker_spawnpoints: Array[Node3D] = []
 var bootlicker_list: Array[Bootlicker] = []
@@ -119,7 +119,7 @@ func request_station(bootlicker: Bootlicker, state: Bootlicker.STATE) -> bool:
 	if state == Bootlicker.STATE.TOILET:
 		if bootlicker not in toilet_queue:
 			toilet_queue.append(bootlicker)
-		_update_toilet_queue_targets()
+		update_toilet_queue_targets()
 		return true
 
 	if not _active_users.has(state):
@@ -138,30 +138,46 @@ func release_station(bootlicker: Bootlicker) -> void:
 		users.erase(bootlicker)
 
 	var was_occupant := toilet_occupant == bootlicker
+	var was_queued := bootlicker in toilet_queue
 	if was_occupant:
 		toilet_occupant = null
-	if bootlicker in toilet_queue:
+	if was_queued:
 		toilet_queue.erase(bootlicker)
 
-	if was_occupant:
-		_update_toilet_queue_targets()
+	if was_occupant or was_queued:
+		update_toilet_queue_targets()
 
-func _update_toilet_queue_targets() -> void:
-	# Cleanup falls jemand den State gewechselt hat
-	toilet_queue = toilet_queue.filter(func(b): return is_instance_valid(b) and b.current_state == Bootlicker.STATE.TOILET)
+# Wer im TOILET-State ist aber nicht in der Queue steht, wird nachgetragen.
+# Nicht aus release_station aufrufen, da steht der gehende noch auf TOILET.
+func _heal_toilet_queue() -> void:
+	for b in bootlicker_list:
+		if is_instance_valid(b) and b.current_state == Bootlicker.STATE.TOILET and b not in toilet_queue:
+			toilet_queue.append(b)
+
+func update_toilet_queue_targets() -> void:
+	# kein Array.filter(), das gibt bei typed Arrays ein untyped Array zurueck
+	for i in range(toilet_queue.size() - 1, -1, -1):
+		var q = toilet_queue[i]
+		if not is_instance_valid(q) or q.current_state != Bootlicker.STATE.TOILET:
+			toilet_queue.remove_at(i)
+
+	if not is_instance_valid(toilet_occupant) or toilet_occupant.current_state != Bootlicker.STATE.TOILET:
+		toilet_occupant = null
 
 	if toilet_occupant == null and not toilet_queue.is_empty():
 		toilet_occupant = toilet_queue[0]
-		toilet_occupant.set_movement_target(toilet_point)
 
-	for i in range(toilet_queue.size()):
-		var b: Bootlicker = toilet_queue[i]
+	var slot := 0
+	for b in toilet_queue:
+		var pos: Vector3
 		if b == toilet_occupant:
-			continue
-		var slot_index := i if toilet_occupant == null else i
-		var queue_pos := toilet_point - toilet_forward * (toilet_queue_spacing * slot_index)
-		queue_pos.y = toilet_point.y
-		b.set_movement_target(queue_pos)
+			pos = toilet_point
+		else:
+			slot += 1
+			pos = toilet_point - toilet_forward * (toilet_queue_spacing * slot)
+			pos.y = toilet_point.y
+		if b.navigation_agent.target_position.distance_to(pos) > 0.1:
+			b.set_movement_target(pos)
 
 func _smoker_entered(body: Node3D) -> void:
 	if body is Bootlicker and body.current_state == Bootlicker.STATE.SMOKING:
@@ -205,6 +221,12 @@ func _toilet_exited(_body: Node3D) -> void:
 
 
 func _process(delta: float) -> void:
+	_toilet_refresh_accum += delta
+	if _toilet_refresh_accum >= toilet_refresh_interval:
+		_toilet_refresh_accum = 0.0
+		_heal_toilet_queue()
+		update_toilet_queue_targets()
+
 	_productivity_accum += delta
 	if _productivity_accum < productivity_tick_interval:
 		return

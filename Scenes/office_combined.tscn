@@ -93,7 +93,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30273438, -0.3179016, 0.620
 shape = SubResource("BoxShape3D_wsumi")
 
 [node name="Toilet Point" type="Node3D" parent="." unique_id=1464924311 groups=["toilet_point"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.650545, 0.850001, 4.8757896)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.153293, 0.850001, 4.8757896)
 
 [node name="Area3D" type="Area3D" parent="Toilet Point" unique_id=778765255]
 
