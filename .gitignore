@@ -6,3 +6,7 @@
 *.blend1
 *.blend.import
 *.glb.import
+
+# Editors / IDEs
+.idea
+.vscode
