@@ -1598,6 +1598,15 @@ albedo_color = Color(0.8117647, 0.7764706, 0.72156864, 1)
 [sub_resource type="PlaneMesh" id="PlaneMesh_n6bjx"]
 material = SubResource("StandardMaterial3D_c5u01")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_lh0rc"]
+size = Vector3(17.856445, 3.2873535, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_at7pp"]
+size = Vector3(17.856445, 3.2873535, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c5u01"]
+size = Vector3(38.10913, 3.236084, 1)
+
 [node name="Office New" type="Node3D" unique_id=1969971274]
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1046000927]
@@ -2110,3 +2119,24 @@ transform = Transform3D(1.285, 0, 0, 0, 1.285, 0, 0, 0, 1.285, -6.672379, 0.8990
 
 [node name="EvilIncSign" parent="." unique_id=359454388 instance=ExtResource("19_c5u01")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.242565, 1.5846462, 15.091344)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1875633860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3579483, 0, 31.348164)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=277261160]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.581047, 1, -8.675966)
+shape = SubResource("BoxShape3D_lh0rc")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=1323114694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3579483, 0, 31.348164)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=1976428168]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 20.418953, 1, -8.675966)
+shape = SubResource("BoxShape3D_at7pp")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=767245419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3579483, 0, 33.430264)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1321834160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6872997, 1.5989361, -2.9835892)
+shape = SubResource("BoxShape3D_c5u01")
