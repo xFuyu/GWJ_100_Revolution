@@ -57,6 +57,9 @@ func start_game():
 	player.position.y += 2
 	player.position.x = 0
 	player.position.z = 27
+	
+	if current_day > 1:
+		GameManager.stage.get_node("Success2").play()
 
 
 func add_team_productivity(amount: float) -> void:
@@ -74,7 +77,7 @@ func go_to_menu():
 
 func _instantiate():
 	player = preload("res://Scenes/player.tscn").instantiate()
-	stage = preload("res://Scenes/office_combined.tscn").instantiate()
+	stage = preload("res://Scenes/office_combined.tscn").instantiate()	
 	camera = preload("res://Scenes/camera.tscn").instantiate()
 	hud = preload("res://Scenes/hud.tscn").instantiate()
 	bootlicker_manager = BootlickerManager.new()

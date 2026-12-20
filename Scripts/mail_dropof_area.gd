@@ -19,8 +19,8 @@ func _on_body_entered(body: PhysicsBody3D) -> void:
 	if _on_cooldown or not body.is_in_group("player") or not obj or obj.description != "deliver_mail":
 		return
 
-	if $"/root/GameManager/OfficeCombined/Swoosh".is_inside_tree():
-		$"/root/GameManager/OfficeCombined/Swoosh".play()
+	if GameManager.stage.get_node("Swoosh").is_inside_tree():
+		GameManager.stage.get_node("Swoosh").play()
 
 	_on_cooldown = true
 	get_tree().create_timer(10.0).timeout.connect(func(): _on_cooldown = false)

@@ -36,11 +36,12 @@ func _physics_process(_delta: float) -> void:
 		
 	update_hover()
 
+
 func get_mouse_raycast() -> Dictionary:
 	var mouse: Vector2 = camera.get_viewport().get_mouse_position()
 	var from: Vector3 = camera.project_ray_origin(mouse)
 	var to: Vector3 = from + camera.project_ray_normal(mouse) * RAY_LENGTH
-	var exclude: Array[RID] = [player.get_rid(), $"/root/GameManager/OfficeCombined/StaticBody3D", $"/root/GameManager/OfficeCombined/s/StaticBody3D", $"/root/GameManager/OfficeCombined/s/StaticBody3D3", $"/root/GameManager/OfficeCombined/s/StaticBody3D2"]
+	var exclude: Array[RID] = [player.get_rid(), GameManager.stage.get_node("StaticBody3D"), GameManager.stage.get_node("s/StaticBody3D"), GameManager.stage.get_node("s/StaticBody3D3"), GameManager.stage.get_node("s/StaticBody3D2")]
 	exclude.append_array(exclude_list)
 	var result: Dictionary = RaycastHelper.cast(camera.get_world_3d(), from, to, exclude)
 

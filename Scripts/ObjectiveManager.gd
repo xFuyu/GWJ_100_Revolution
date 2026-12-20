@@ -37,7 +37,7 @@ func _ready() -> void:
 	add_child(productivity_reduction_timer)
 	productivity_reduction_timer.connect("timeout", productivity_tick)
 	
-	productivity_reduction_timer.start(1)
+	productivity_reduction_timer.start(0.8)
 	
 func productivity_tick():
 	if(personal_productivity > 1):
@@ -116,13 +116,13 @@ func set_new_objective(objective: Objective):
 	hud.active_objective.enter_animation()
 	
 	if objective.description == "deliver_mail":
-		$"/root/GameManager/OfficeCombined/Honk".play()
+		GameManager.stage.get_node("Honk").play()
 	elif objective.description == "answer_phone":
-		$"/root/GameManager/OfficeCombined/Phone".play()
+		GameManager.stage.get_node("Phone").play()
 
 
 func finish_objective(objective: Objective):
-	$"/root/GameManager/OfficeCombined/Success".play()
+	GameManager.stage.get_node("Success").play()
 	print("Finished objective: " + objective.title + " Gained " + str(objective.productivity) + " personal Productivity")
 	personal_productivity = clampf(personal_productivity + objective.productivity, 0.0, max_productivity)
 	GameManager.add_team_productivity(objective.productivity * 0.2)
@@ -136,8 +136,8 @@ func finish_objective(objective: Objective):
 		set_new_objective(pick_objective())
 		return
 	elif objective.description == "make_coffee":
-		$"/root/GameManager/OfficeCombined/Poring".play()
+		GameManager.stage.get_node("Poring").play()
 	elif objective.description == "answer_phone":
-		$"/root/GameManager/OfficeCombined/PhonePickup".play()
+		GameManager.stage.get_node("PhonePickup").play()
 	
 	set_new_objective(pick_objective())

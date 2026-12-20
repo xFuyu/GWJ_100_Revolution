@@ -102,7 +102,7 @@ func _update_bar_color(bar: ProgressBar, style: StyleBoxFlat, inverted: bool) ->
 
 
 func update_hud() -> void:
-	if game_manager.current_time.time_to_string() == "08:30":
+	if game_manager.current_time.time_to_string() == "16:00":
 		game_manager.current_day += 1
 		game_manager.current_time.set_time(8, 0)
 		
