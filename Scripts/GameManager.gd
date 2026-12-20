@@ -39,6 +39,8 @@ func _ready() -> void:
 
 	# Provisorisch bis wir nen dedizierten Player spawnpoint haben
 	player.position.y += 2
+	player.position.x = 0
+	player.position.z = 27
 
 
 func add_team_productivity(amount: float) -> void:
