@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://3rfc25bt1toj"]
 
 [ext_resource type="PackedScene" uid="uid://bnmbg4if522ui" path="res://Art/Models/electric_door.glb" id="1_my0uc"]
+[ext_resource type="Script" uid="uid://bd03whfcq0ejc" path="res://Scripts/ClickableObject.gd" id="2_bqw1v"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bsdp"]
 resource_name = "Material"
@@ -204,22 +205,27 @@ _data = {
 
 [node name="electric_main" type="Node3D" unique_id=1234985712]
 
-[node name="Cube" type="MeshInstance3D" parent="." unique_id=1485910597]
+[node name="electric_door" parent="." unique_id=1552041237 instance=ExtResource("1_my0uc")]
+
+[node name="ClickableObject" type="Node3D" parent="." unique_id=111933232]
+script = ExtResource("2_bqw1v")
+metadata/_custom_type_script = "uid://bd03whfcq0ejc"
+
+[node name="Cube" type="MeshInstance3D" parent="ClickableObject" unique_id=1485910597]
 mesh = SubResource("ArrayMesh_m7lbp")
 
-[node name="Cube_002" type="MeshInstance3D" parent="." unique_id=1828201246]
+[node name="Cube_002" type="MeshInstance3D" parent="ClickableObject" unique_id=1828201246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.015971089)
 mesh = SubResource("ArrayMesh_frbvq")
 
-[node name="Cylinder_001" type="MeshInstance3D" parent="." unique_id=1340217751]
-transform = Transform3D(5.9604645e-08, 5.811453e-07, -1, 0.2392609, -0.9709554, -5.438924e-07, -0.9709554, -0.23926091, -2.3841858e-07, 0, 0, 0)
+[node name="Cylinder_001" type="MeshInstance3D" parent="ClickableObject" unique_id=1340217751]
+transform = Transform3D(4.3387132e-08, 7.53798e-07, -1, 0.42634276, 0.9045617, 7.003546e-07, 0.9045617, -0.42634276, -2.8212997e-07, 0, 0, 0)
 mesh = SubResource("ArrayMesh_wy1eq")
 
-[node name="Plane" type="MeshInstance3D" parent="." unique_id=816114963]
+[node name="Plane" type="MeshInstance3D" parent="ClickableObject" unique_id=816114963]
 transform = Transform3D(0, -0.17263949, 0, 0, 0, 0.65000004, 0.65000004, 0, 0, 1, 0.18735021, -0.09978436)
 mesh = SubResource("ArrayMesh_a7cu2")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2061001790]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ClickableObject" unique_id=2061001790]
+root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_qfxro")
-
-[node name="electric_door" parent="." unique_id=1552041237 instance=ExtResource("1_my0uc")]

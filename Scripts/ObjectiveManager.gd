@@ -26,7 +26,11 @@ func _init() -> void:
 func _ready() -> void:
 	GameManager.action_performed.connect(_on_action_performed)
 	#set_new_objective.call_deferred(pick_objective())
-	set_new_objective(load("res://Art/Tutorial Objectives/push_objects.tres"))
+	# Set tutorial objective if its the first day
+	if(GameManager.current_day == 1):
+		set_new_objective(load("res://Art/Tutorial Objectives/push_objects.tres"))
+	else:
+		set_new_objective(pick_objective())
 	update_productivity_bar.call_deferred()
 
 	add_child(productivity_reduction_timer)
