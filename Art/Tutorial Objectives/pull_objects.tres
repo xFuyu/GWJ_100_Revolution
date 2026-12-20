@@ -7,4 +7,5 @@ script = ExtResource("1_sn8pb")
 title = "[b]Pull[/b] Objects with [b]Right[/b] Click"
 description = "pull_objective"
 progress_goal = 4
+productivity = 10
 metadata/_custom_type_script = "uid://74j6kh12n3gb"

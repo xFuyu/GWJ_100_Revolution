@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_aj3xl")
 title = "Shred Archive Cubes"
-progress_goal = 4
+progress_goal = 3
 productivity = 20
 metadata/_custom_type_script = "uid://74j6kh12n3gb"

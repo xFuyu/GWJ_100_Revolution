@@ -7,4 +7,5 @@ script = ExtResource("1_0lnt4")
 title = "Answer the Phone in the Meeting Room"
 description = "answer_phone"
 progress_goal = 1
+productivity = 20
 metadata/_custom_type_script = "uid://74j6kh12n3gb"

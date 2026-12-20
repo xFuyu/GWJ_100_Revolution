@@ -13,6 +13,7 @@ var productivity_reduction_timer: Timer = Timer.new()
 var game_manager = GameManager
 @onready var hud: Hud = GameManager.hud
 
+signal lose
 
 func _init() -> void:
 	var path: String = "res://Objectives/"
@@ -47,6 +48,8 @@ func productivity_tick():
 func update_productivity_bar() -> void:
 	if hud and hud.personal_productivity_bar:
 		hud.set_personal_productivity(personal_productivity, max_productivity)
+		if(personal_productivity <= 1):
+			lose.emit()
 
 
 func refill_objective_pool() -> void:
@@ -81,7 +84,7 @@ func _on_action_performed(action: ClickActions.Action, _target: ClickableObject)
 
 	if action == ClickActions.Action.PRINT_PAPER and current_objective.title == "Print Paper":
 		add_objective_progress(1)
-	if action == ClickActions.Action.PRESS_KEYBOARD and current_objective.title == "Type Text":
+	if action == ClickActions.Action.PRESS_KEYBOARD and current_objective.description == "type_text":
 		add_objective_progress(1)
 	if action == ClickActions.Action.MAKE_COFFEE and current_objective.title == "Make Coffee":
 		add_objective_progress(1)

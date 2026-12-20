@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bwchv0qwvyt7l"]
+
+[sub_resource type="Gradient" id="Gradient_80uh0"]
+colors = PackedColorArray(0, 0, 0, 0.5921569, 1, 1, 1, 0.2901961)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_80uh0"]
+gradient = SubResource("Gradient_80uh0")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="LabelSettings" id="LabelSettings_80uh0"]
+font_color = Color(0.9019608, 0.28235295, 0.18039216, 1)
+
+[node name="FiredScreen" type="Control" unique_id=110767071]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1189646203]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_80uh0")
+
+[node name="Fired Label" type="Label" parent="." unique_id=329365986]
+custom_minimum_size = Vector2(233.17, 79.24)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -11.5
+offset_right = 60.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU GOT FIRED"
+label_settings = SubResource("LabelSettings_80uh0")
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1098745241]
+layout_mode = 0
+offset_left = 520.5
+offset_top = 406.0
+offset_right = 631.5
+offset_bottom = 507.0
+
+[node name="Restart Day Button" type="Button" parent="VBoxContainer" unique_id=532753049]
+layout_mode = 2
+text = "RESTART DAY"
+
+[node name="Quit to Menu" type="Button" parent="VBoxContainer" unique_id=1561780437]
+layout_mode = 2
+text = "Menu"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=226957433]
+layout_mode = 2
+text = "Quit"

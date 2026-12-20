@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_4couv")
-title = "Type Text"
-description = "Type a Text on your Computer"
+title = "Type Text on a Computer"
+description = "type_text"
 progress_goal = 10
 productivity = 15
 metadata/_custom_type_script = "uid://74j6kh12n3gb"

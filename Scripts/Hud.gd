@@ -24,6 +24,8 @@ var _team_bar_tween: Tween
 
 
 func _ready() -> void:
+	GameManager.objective_manager.lose.connect(_on_lose)
+	
 	update_hud()
 
 	_personal_bar_style = _setup_bar(personal_productivity_bar)
@@ -123,3 +125,12 @@ func update_current_objective(obj: Objective):
 func clear_objective_list():
 	for element in todo_element_container.get_children():
 		element.queue_free()
+		
+func _on_lose():
+	for child in get_children():
+		child.hide()
+	
+	var fired_screen_scene = load("res://Scenes/Fired_screen.tscn")
+	var fired_screen = fired_screen_scene.instantiate()
+	add_child(fired_screen)
+	

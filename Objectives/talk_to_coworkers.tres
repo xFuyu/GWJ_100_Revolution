@@ -6,5 +6,5 @@
 script = ExtResource("1_n2dje")
 title = "Talk to Coworkers"
 progress_goal = 5
-productivity = 5
+productivity = 7
 metadata/_custom_type_script = "uid://74j6kh12n3gb"
