@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b4i0iij5fmxwx"]
+
+[ext_resource type="PackedScene" uid="uid://byuqjhxpm041f" path="res://Art/Models/boss.glb" id="1_0154r"]
+
+[node name="boss" unique_id=1212148811 instance=ExtResource("1_0154r")]
+
+[node name="Text" parent="." index="0" unique_id=223069503]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
