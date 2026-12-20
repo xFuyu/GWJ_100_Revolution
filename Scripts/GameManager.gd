@@ -3,7 +3,7 @@ extends Node
 signal action_performed(action: ClickActions.Action, target: ClickableObject)
 signal team_productivity_changed(new_value: float, max_value: float)
 
-var current_day: int = -1
+var current_day: int = 1
 var current_time: TimeClass = TimeClass.new()
 
 var productivity: int = 50 # Hinweis: HUD/ObjectiveManager nutzen aktuell ObjectiveManager.personal_productivity

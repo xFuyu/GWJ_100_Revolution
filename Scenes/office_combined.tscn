@@ -29,6 +29,9 @@ size = Vector3(4.536133, 0.92529297, 8.74939)
 [sub_resource type="BoxShape3D" id="BoxShape3D_225tn"]
 size = Vector3(22.091919, 1, 9.315674)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_aniip"]
+size = Vector3(38.78711, 1, 49.939697)
+
 [node name="OfficeCombined" type="Node3D" unique_id=256541534]
 
 [node name="s" parent="." unique_id=1969971274 instance=ExtResource("1_wndqh")]
@@ -124,3 +127,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.165348, 2.074593, 7.158708
 stream = ExtResource("7_j435v")
 volume_db = -44.615
 autoplay = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1604813596]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1296403367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.072671, 7.107338)
+shape = SubResource("BoxShape3D_aniip")
