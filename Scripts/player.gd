@@ -52,7 +52,7 @@ func _physics_process(delta: float) -> void:
 			char_anim_player.play("Walk")
 	else:
 		if(char_anim_player.current_animation == "Walk"):
-			char_anim_player.pause()
+			char_anim_player.play("Idle")
 	
 	
 	for i in get_slide_collision_count():
